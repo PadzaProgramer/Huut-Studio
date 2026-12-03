@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-linen: #F5F2EB;
+  --color-linen-deep: #EAE4D8;
+  --color-pine: #121614;
+  --color-pine-elevated: #1A201D;
+  --color-cedar: #B87A4B;
+  --color-cedar-hover: #A2673B;
+  --color-charcoal: #1A1E1C;
+  --color-moss: #646B66;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F5F2EB;
+    color: #1A1E1C;
+  }
+
+  h1,
+  h2,
+  .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B87A4B;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes kenBurnsVertical {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(0, -1.5%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ken-burns-vertical {
+  animation: kenBurnsVertical 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-ken-burns,
+  .animate-ken-burns-vertical {
+    animation: none;
+  }
+}

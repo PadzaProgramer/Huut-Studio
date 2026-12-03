@@ -1,0 +1,6 @@
+{
+  "name": "Huut Vacation Homes Zlatibor",
+  "description": "Modern Scandinavian and Alpine mountain vacation homes nestled in the pine forests of Zlatibor, Serbia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

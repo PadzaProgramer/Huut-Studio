@@ -77,41 +77,75 @@ export const VacationHomes: React.FC<VacationHomesProps> = ({ lang, t }) => {
       className="bg-[#F7F4EC] text-[#182B21] py-12 sm:py-20 lg:py-28 border-t border-[#2B533F]/14"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
           {/* Left Dominant Visual Column: Interactive Architectural Slider */}
           <Reveal className="lg:col-span-7 flex flex-col">
-            <div className="relative flex-1 min-h-[280px] sm:min-h-[480px] lg:min-h-full overflow-hidden rounded-md bg-[#162B20]">
+            <div
+              role="region"
+              aria-roledescription="carousel"
+              aria-label={t.eyebrow}
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowLeft') {
+                  e.preventDefault();
+                  handlePrev();
+                } else if (e.key === 'ArrowRight') {
+                  e.preventDefault();
+                  handleNext();
+                }
+              }}
+              className="relative w-full aspect-[4/3] overflow-hidden rounded-md bg-[#162B20] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B533F]"
+            >
               {CABIN_SLIDES.map((slide, idx) => (
                 <img
                   key={slide.id}
                   src={slide.src}
                   alt={slide.label[lang]}
-                  width={1200}
-                  height={900}
+                  width={slide.width}
+                  height={slide.height}
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
+                  style={{ objectPosition: slide.objectPosition ?? 'center center' }}
                   className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-out ${
                     idx === slideIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'
                   }`}
                 />
               ))}
 
-              {/* Subtle Bottom Scrim for Slide Caption & Controls */}
+              {/* Subtle Bottom Scrim for Slide Caption */}
               <div
                 className="absolute inset-0 bg-gradient-to-t from-[#162B20]/88 via-transparent to-[#162B20]/20 pointer-events-none"
                 aria-hidden="true"
               />
 
               {/* Top Right Tabular Slide Counter */}
-              <div className="absolute top-4 right-4 sm:top-5 sm:right-5 text-xs tracking-[0.2em] text-[#F7F4EC]/90 bg-[#162B20]/65 backdrop-blur-sm border border-[#C6A65F]/25 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-sm tabular-nums">
+              <div className="absolute top-4 right-4 sm:top-5 sm:right-5 z-10 text-xs tracking-[0.2em] text-[#F7F4EC]/90 bg-[#162B20]/65 backdrop-blur-sm border border-[#C6A65F]/25 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-sm tabular-nums">
                 {String(slideIndex + 1).padStart(2, '0')} /{' '}
                 {String(CABIN_SLIDES.length).padStart(2, '0')}
               </div>
 
-              {/* Bottom Caption & Navigation Controls */}
-              <div className="absolute bottom-0 inset-x-0 p-4 sm:p-8 flex items-end justify-between gap-4">
-                <div className="text-[#F7F4EC] min-w-0">
+              {/* Vertically Centered Left / Right Slider Arrows */}
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label={t.prevSlide}
+                className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-[#162B20]/70 hover:bg-[#C6A65F] border border-[#C6A65F]/35 hover:border-[#C6A65F] text-[#F7F4EC] hover:text-[#162B20] inline-flex items-center justify-center transition-colors duration-200 cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" strokeWidth={1.6} />
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label={t.nextSlide}
+                className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-[#162B20]/70 hover:bg-[#C6A65F] border border-[#C6A65F]/35 hover:border-[#C6A65F] text-[#F7F4EC] hover:text-[#162B20] inline-flex items-center justify-center transition-colors duration-200 cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" strokeWidth={1.6} />
+              </button>
+
+              {/* Bottom Left Caption */}
+              <div className="absolute bottom-0 inset-x-0 p-4 sm:p-8 pointer-events-none">
+                <div className="text-[#F7F4EC] min-w-0 max-w-xl">
                   <h3 className="font-editorial text-xl sm:text-3xl font-normal leading-tight">
                     {currentSlide.label[lang]}
                   </h3>
@@ -119,36 +153,18 @@ export const VacationHomes: React.FC<VacationHomesProps> = ({ lang, t }) => {
                     {currentSlide.detail[lang]}
                   </p>
                 </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={handlePrev}
-                    aria-label={t.prevSlide}
-                    className="min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] rounded-full bg-[#162B20]/70 hover:bg-[#C6A65F] border border-[#C6A65F]/35 hover:border-[#C6A65F] text-[#F7F4EC] hover:text-[#162B20] inline-flex items-center justify-center transition-colors duration-200 cursor-pointer"
-                  >
-                    <ChevronLeft className="w-5 h-5" strokeWidth={1.6} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleNext}
-                    aria-label={t.nextSlide}
-                    className="min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] rounded-full bg-[#162B20]/70 hover:bg-[#C6A65F] border border-[#C6A65F]/35 hover:border-[#C6A65F] text-[#F7F4EC] hover:text-[#162B20] inline-flex items-center justify-center transition-colors duration-200 cursor-pointer"
-                  >
-                    <ChevronRight className="w-5 h-5" strokeWidth={1.6} />
-                  </button>
-                </div>
               </div>
             </div>
 
-            {/* Interactive Thin Architectural Slide Selector Strip (single compact row on mobile) */}
-            <div className="grid grid-cols-6 gap-1.5 sm:gap-2 mt-2.5 sm:mt-3">
+            {/* Interactive Thin Architectural Slide Selector Strip (compact bars on mobile, wrapping full labels on sm+/lg+) */}
+            <div className="grid grid-cols-6 gap-1.5 sm:flex sm:flex-wrap sm:gap-x-5 sm:gap-y-2 mt-2.5 sm:mt-3">
               {CABIN_SLIDES.map((slide, idx) => (
                 <button
                   key={slide.id}
                   type="button"
                   onClick={() => setSlideIndex(idx)}
                   aria-label={slide.label[lang]}
+                  aria-current={idx === slideIndex ? 'true' : undefined}
                   className="py-2 text-left cursor-pointer group"
                 >
                   <span
@@ -159,7 +175,7 @@ export const VacationHomes: React.FC<VacationHomesProps> = ({ lang, t }) => {
                     }`}
                   />
                   <span
-                    className={`hidden sm:block mt-2 text-[11px] truncate transition-colors ${
+                    className={`hidden sm:block mt-2 text-[11px] leading-snug transition-colors ${
                       idx === slideIndex ? 'text-[#182B21] font-medium' : 'text-[#4D6357]'
                     }`}
                   >

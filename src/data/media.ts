@@ -453,6 +453,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
 export interface CabinSlide {
   id: string;
   src: string;
+  width: number;
+  height: number;
+  objectPosition?: string;
   label: Record<Language, string>;
   detail: Record<Language, string>;
 }
@@ -461,6 +464,9 @@ export const CABIN_SLIDES: CabinSlide[] = [
   {
     id: 'slide-living',
     src: PHOTO_ASSETS.livingWinterView,
+    width: 1024,
+    height: 768,
+    objectPosition: 'center center',
     label: {
       sr: 'Dnevni boravak sa terasom',
       en: 'Panoramic living room & terrace',
@@ -473,6 +479,9 @@ export const CABIN_SLIDES: CabinSlide[] = [
   {
     id: 'slide-bedroom',
     src: PHOTO_ASSETS.masterBedroomPanoramic,
+    width: 1024,
+    height: 676,
+    objectPosition: 'center center',
     label: {
       sr: 'Spavaća soba sa panoramom',
       en: 'Panoramic upstairs bedroom',
@@ -485,6 +494,9 @@ export const CABIN_SLIDES: CabinSlide[] = [
   {
     id: 'slide-kitchen',
     src: PHOTO_ASSETS.modernKitchenFront,
+    width: 1024,
+    height: 683,
+    objectPosition: 'center center',
     label: {
       sr: 'Potpuno opremljena kuhinja',
       en: 'Fully equipped modern kitchen',
@@ -497,6 +509,9 @@ export const CABIN_SLIDES: CabinSlide[] = [
   {
     id: 'slide-hammock',
     src: PHOTO_ASSETS.hammockLounge,
+    width: 1024,
+    height: 768,
+    objectPosition: 'center center',
     label: {
       sr: 'Kutak za čitanje i ljuljaška',
       en: 'Reading corner & indoor swing',
@@ -509,6 +524,9 @@ export const CABIN_SLIDES: CabinSlide[] = [
   {
     id: 'slide-bathroom',
     src: PHOTO_ASSETS.bathroomOverview,
+    width: 576,
+    height: 768,
+    objectPosition: 'center 48%',
     label: {
       sr: 'Dizajn kupatilo',
       en: 'Boutique natural-wood bathroom',
@@ -521,6 +539,9 @@ export const CABIN_SLIDES: CabinSlide[] = [
   {
     id: 'slide-pergola',
     src: PHOTO_ASSETS.pergolaDining,
+    width: 768,
+    height: 768,
+    objectPosition: 'center 42%',
     label: {
       sr: 'Privatna pergola i dvorište',
       en: 'Private pergola & mountain yard',

@@ -130,6 +130,20 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ lang, t }) => {
     return `${day}.${month}.${year}`;
   };
 
+  const formatDateSlash = (iso: string) => {
+    if (!iso) return '';
+    const [year, month, day] = iso.split('-');
+    return `${day}/${month}/${year}`;
+  };
+
+  const openNativeDatePicker = (input: HTMLInputElement) => {
+    try {
+      input.showPicker?.();
+    } catch {
+      // Fallback for browsers where showPicker is unsupported
+    }
+  };
+
   const validateAndBuildInquiry = (): SentInquiry | null => {
     setError(null);
 
@@ -462,7 +476,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ lang, t }) => {
                 </div>
               ) : (
                 <form onSubmit={handleSubmitWhatsapp} noValidate className="space-y-4 sm:space-y-6">
-                  {/* Dates Row (side-by-side even on mobile, overflow-safe at 375px) */}
+                  {/* Dates Row (side-by-side even on mobile, overflow-safe at 375px, always dd/mm/yyyy) */}
                   <div className="grid grid-cols-2 gap-2.5 sm:gap-5">
                     <div className="min-w-0">
                       <label
@@ -472,20 +486,42 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ lang, t }) => {
                         <Calendar className="w-3.5 h-3.5 text-[#8C6F30] shrink-0" strokeWidth={1.7} />
                         <span className="truncate">{t.checkIn}</span>
                       </label>
-                      <input
-                        id="booking-checkin"
-                        type="date"
-                        min={today}
-                        value={checkIn}
-                        onChange={(e) => {
-                          setCheckIn(e.target.value);
-                          if (checkOut && e.target.value >= checkOut) {
-                            setCheckOut('');
-                          }
-                        }}
-                        required
-                        className="w-full min-w-0 max-w-full appearance-none min-h-[44px] sm:min-h-[48px] px-2 sm:px-3.5 py-2 sm:py-2.5 bg-[#F7F4EC] border border-[#2B533F]/20 focus:border-[#2B533F] rounded-sm text-xs sm:text-sm text-[#182B21] tabular-nums transition-colors"
-                      />
+                      <div className="relative flex items-center justify-between gap-1.5 w-full min-w-0 min-h-[44px] sm:min-h-[48px] px-2.5 sm:px-3.5 py-2 sm:py-2.5 bg-[#F7F4EC] border border-[#2B533F]/20 focus-within:border-[#2B533F] rounded-sm text-xs sm:text-sm tabular-nums transition-colors">
+                        <span
+                          aria-hidden="true"
+                          className={`truncate ${
+                            checkIn ? 'text-[#182B21]' : 'text-[#4D6357]/60'
+                          }`}
+                        >
+                          {checkIn ? formatDateSlash(checkIn) : 'dd/mm/yyyy'}
+                        </span>
+                        <Calendar
+                          aria-hidden="true"
+                          className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#4D6357]/70 shrink-0 pointer-events-none"
+                          strokeWidth={1.6}
+                        />
+                        <input
+                          id="booking-checkin"
+                          type="date"
+                          lang="sr-RS"
+                          min={today}
+                          value={checkIn}
+                          onClick={(e) => openNativeDatePicker(e.currentTarget)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              openNativeDatePicker(e.currentTarget);
+                            }
+                          }}
+                          onChange={(e) => {
+                            setCheckIn(e.target.value);
+                            if (checkOut && e.target.value >= checkOut) {
+                              setCheckOut('');
+                            }
+                          }}
+                          required
+                          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                        />
+                      </div>
                     </div>
 
                     <div className="min-w-0">
@@ -496,15 +532,37 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ lang, t }) => {
                         <Calendar className="w-3.5 h-3.5 text-[#8C6F30] shrink-0" strokeWidth={1.7} />
                         <span className="truncate">{t.checkOut}</span>
                       </label>
-                      <input
-                        id="booking-checkout"
-                        type="date"
-                        min={checkIn || today}
-                        value={checkOut}
-                        onChange={(e) => setCheckOut(e.target.value)}
-                        required
-                        className="w-full min-w-0 max-w-full appearance-none min-h-[44px] sm:min-h-[48px] px-2 sm:px-3.5 py-2 sm:py-2.5 bg-[#F7F4EC] border border-[#2B533F]/20 focus:border-[#2B533F] rounded-sm text-xs sm:text-sm text-[#182B21] tabular-nums transition-colors"
-                      />
+                      <div className="relative flex items-center justify-between gap-1.5 w-full min-w-0 min-h-[44px] sm:min-h-[48px] px-2.5 sm:px-3.5 py-2 sm:py-2.5 bg-[#F7F4EC] border border-[#2B533F]/20 focus-within:border-[#2B533F] rounded-sm text-xs sm:text-sm tabular-nums transition-colors">
+                        <span
+                          aria-hidden="true"
+                          className={`truncate ${
+                            checkOut ? 'text-[#182B21]' : 'text-[#4D6357]/60'
+                          }`}
+                        >
+                          {checkOut ? formatDateSlash(checkOut) : 'dd/mm/yyyy'}
+                        </span>
+                        <Calendar
+                          aria-hidden="true"
+                          className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#4D6357]/70 shrink-0 pointer-events-none"
+                          strokeWidth={1.6}
+                        />
+                        <input
+                          id="booking-checkout"
+                          type="date"
+                          lang="sr-RS"
+                          min={checkIn || today}
+                          value={checkOut}
+                          onClick={(e) => openNativeDatePicker(e.currentTarget)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              openNativeDatePicker(e.currentTarget);
+                            }
+                          }}
+                          onChange={(e) => setCheckOut(e.target.value)}
+                          required
+                          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                        />
+                      </div>
                     </div>
                   </div>
 

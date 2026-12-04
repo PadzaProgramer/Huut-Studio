@@ -74,7 +74,7 @@ export const HeroWeatherInline: React.FC<HeroWeatherInlineProps> = ({ lang, weat
 
   return (
     <a
-      href="#location"
+      href="#weather-location"
       title={
         lang === 'sr'
           ? `${data.label.sr} — Pogledaj prognozu za Zlatibor`

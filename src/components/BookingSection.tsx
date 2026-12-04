@@ -31,6 +31,7 @@ interface SentInquiry {
   checkOut: string;
   nights: number;
   guests: number;
+  childrenUnder10: number;
   fullName: string;
   contact: string;
   note: string;
@@ -67,6 +68,8 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ lang, t }) => {
   const [checkIn, setCheckIn] = useState('');
   const [checkOut, setCheckOut] = useState('');
   const [guests, setGuests] = useState(2);
+  const [childrenUnder10, setChildrenUnder10] = useState(0);
+  const [childrenInput, setChildrenInput] = useState('0');
   const [fullName, setFullName] = useState('');
   const [contact, setContact] = useState('');
   const [note, setNote] = useState('');
@@ -75,6 +78,45 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ lang, t }) => {
   const [openRuleId, setOpenRuleId] = useState<string | null>(null);
 
   const today = getTodayIso();
+  const maxChildren = Math.max(0, guests - 1);
+
+  const handleGuestsChange = (nextGuests: number) => {
+    const clampedGuests = Math.min(6, Math.max(1, nextGuests));
+    setGuests(clampedGuests);
+    const nextMaxChildren = Math.max(0, clampedGuests - 1);
+    if (childrenUnder10 > nextMaxChildren) {
+      setChildrenUnder10(nextMaxChildren);
+      setChildrenInput(String(nextMaxChildren));
+    }
+  };
+
+  const updateChildrenCount = (nextCount: number) => {
+    const clamped = Math.min(maxChildren, Math.max(0, nextCount));
+    setChildrenUnder10(clamped);
+    setChildrenInput(String(clamped));
+  };
+
+  const handleChildrenInputChange = (raw: string) => {
+    if (raw === '') {
+      setChildrenInput('');
+      setChildrenUnder10(0);
+      return;
+    }
+    const digitsOnly = raw.replace(/\D/g, '');
+    if (!digitsOnly) {
+      setChildrenInput('');
+      setChildrenUnder10(0);
+      return;
+    }
+    const parsed = parseInt(digitsOnly, 10);
+    const clamped = Math.min(maxChildren, Math.max(0, parsed));
+    setChildrenUnder10(clamped);
+    setChildrenInput(String(clamped));
+  };
+
+  const handleChildrenInputBlur = () => {
+    setChildrenInput(String(childrenUnder10));
+  };
 
   const calculateNights = (start: string, end: string) => {
     const startMs = new Date(start).getTime();
@@ -120,10 +162,20 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ lang, t }) => {
     const checkInFormatted = formatDateDisplay(checkIn);
     const checkOutFormatted = formatDateDisplay(checkOut);
 
+    const guestsTextSr =
+      childrenUnder10 > 0
+        ? `${guests} ${guests === 1 ? 'gost' : 'gostiju'} (od toga dece do 10 godina: ${childrenUnder10})`
+        : `${guests} ${guests === 1 ? 'gost' : 'gostiju'}`;
+
+    const guestsTextEn =
+      childrenUnder10 > 0
+        ? `${guests} ${guests === 1 ? 'guest' : 'guests'} (of which children under 10: ${childrenUnder10})`
+        : `${guests} ${guests === 1 ? 'guest' : 'guests'}`;
+
     const message =
       lang === 'sr'
-        ? `Upit za Huut Zlatibor — Dolazak: ${checkInFormatted}, Odlazak: ${checkOutFormatted}, ${nights} noćenja, ${guests} gostiju. Ime: ${trimmedName}. Kontakt: ${trimmedContact}. Napomena: ${trimmedNote || 'nema'}`
-        : `Inquiry for Huut Zlatibor — Check-in: ${checkInFormatted}, Check-out: ${checkOutFormatted}, ${nights} nights, ${guests} guests. Name: ${trimmedName}. Contact: ${trimmedContact}. Note: ${trimmedNote || 'none'}`;
+        ? `Upit za Huut Zlatibor — Dolazak: ${checkInFormatted}, Odlazak: ${checkOutFormatted}, ${nights} noćenja, ${guestsTextSr}. Ime: ${trimmedName}. Kontakt: ${trimmedContact}. Napomena: ${trimmedNote || 'nema'}`
+        : `Inquiry for Huut Zlatibor — Check-in: ${checkInFormatted}, Check-out: ${checkOutFormatted}, ${nights} nights, ${guestsTextEn}. Name: ${trimmedName}. Contact: ${trimmedContact}. Note: ${trimmedNote || 'none'}`;
 
     const subject =
       lang === 'sr'
@@ -142,6 +194,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ lang, t }) => {
       checkOut,
       nights,
       guests,
+      childrenUnder10,
       fullName: trimmedName,
       contact: trimmedContact,
       note: trimmedNote,
@@ -366,8 +419,15 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ lang, t }) => {
                         {t.sentState.guestsLabel}
                       </dt>
                       <dd className="mt-1 text-sm font-medium text-[#182B21] tabular-nums">
-                        {sentInquiry.guests}{' '}
-                        {sentInquiry.guests === 1 ? t.guestSingular : t.guestPlural}
+                        <span>
+                          {sentInquiry.guests}{' '}
+                          {sentInquiry.guests === 1 ? t.guestSingular : t.guestPlural}
+                        </span>
+                        {sentInquiry.childrenUnder10 > 0 && (
+                          <span className="block text-xs font-normal text-[#4D6357] mt-0.5">
+                            {t.childrenUnder10Summary} {sentInquiry.childrenUnder10}
+                          </span>
+                        )}
                       </dd>
                     </div>
                   </dl>
@@ -448,35 +508,88 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ lang, t }) => {
                     </div>
                   </div>
 
-                  {/* Guest Stepper */}
+                  {/* Guest Stepper + Connected Children Under 10 Sub-row */}
                   <div>
                     <span className="flex items-center gap-1.5 text-[11px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#4D6357] font-medium mb-1.5 sm:mb-2">
                       <Users className="w-3.5 h-3.5 text-[#8C6F30]" strokeWidth={1.7} />
                       <span>{t.guests}</span>
                     </span>
-                    <div className="flex items-center justify-between min-h-[44px] sm:min-h-[48px] px-3 sm:px-3.5 py-1.5 sm:py-2 bg-[#F7F4EC] border border-[#2B533F]/20 rounded-sm">
-                      <span className="text-sm text-[#182B21] font-medium tabular-nums">
-                        {guests} {guests === 1 ? t.guestSingular : t.guestPlural}
-                      </span>
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setGuests((g) => Math.max(1, g - 1))}
-                          disabled={guests <= 1}
-                          aria-label={lang === 'sr' ? 'Smanji broj gostiju' : 'Decrease guests'}
-                          className="w-9 h-9 rounded-sm border border-[#2B533F]/22 hover:border-[#2B533F] hover:bg-[#2B533F]/8 disabled:opacity-35 inline-flex items-center justify-center text-[#182B21] transition-colors cursor-pointer disabled:cursor-not-allowed"
+                    <div className="bg-[#F7F4EC] border border-[#2B533F]/20 rounded-sm divide-y divide-[#2B533F]/14">
+                      {/* Total Guests Row */}
+                      <div className="flex items-center justify-between min-h-[44px] sm:min-h-[48px] px-3 sm:px-3.5 py-1.5 sm:py-2 gap-3">
+                        <span className="text-sm text-[#182B21] font-medium tabular-nums">
+                          {guests} {guests === 1 ? t.guestSingular : t.guestPlural}
+                        </span>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => handleGuestsChange(guests - 1)}
+                            disabled={guests <= 1}
+                            aria-label={lang === 'sr' ? 'Smanji broj gostiju' : 'Decrease guests'}
+                            className="w-9 h-9 rounded-sm border border-[#2B533F]/22 hover:border-[#2B533F] hover:bg-[#2B533F]/8 disabled:opacity-35 inline-flex items-center justify-center text-[#182B21] transition-colors cursor-pointer disabled:cursor-not-allowed"
+                          >
+                            <Minus className="w-4 h-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleGuestsChange(guests + 1)}
+                            disabled={guests >= 6}
+                            aria-label={lang === 'sr' ? 'Povećaj broj gostiju' : 'Increase guests'}
+                            className="w-9 h-9 rounded-sm border border-[#2B533F]/22 hover:border-[#2B533F] hover:bg-[#2B533F]/8 disabled:opacity-35 inline-flex items-center justify-center text-[#182B21] transition-colors cursor-pointer disabled:cursor-not-allowed"
+                          >
+                            <Plus className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Continuation Row: Children Under 10 (subset of total guests) */}
+                      <div className="flex items-center justify-between min-h-[44px] sm:min-h-[48px] px-3 sm:px-3.5 py-2 gap-2.5 bg-[#F2EEE3]/60">
+                        <label
+                          htmlFor="booking-children"
+                          className="flex items-center gap-1.5 text-xs sm:text-[13px] text-[#4D6357] leading-snug cursor-pointer"
                         >
-                          <Minus className="w-4 h-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setGuests((g) => Math.min(6, g + 1))}
-                          disabled={guests >= 6}
-                          aria-label={lang === 'sr' ? 'Povećaj broj gostiju' : 'Increase guests'}
-                          className="w-9 h-9 rounded-sm border border-[#2B533F]/22 hover:border-[#2B533F] hover:bg-[#2B533F]/8 disabled:opacity-35 inline-flex items-center justify-center text-[#182B21] transition-colors cursor-pointer disabled:cursor-not-allowed"
-                        >
-                          <Plus className="w-4 h-4" />
-                        </button>
+                          <span
+                            aria-hidden="true"
+                            className="text-[#8C6F30] font-medium select-none"
+                          >
+                            ↳
+                          </span>
+                          <span>{t.childrenUnder10Label}</span>
+                        </label>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => updateChildrenCount(childrenUnder10 - 1)}
+                            disabled={childrenUnder10 <= 0}
+                            aria-label={t.childrenUnder10AriaDecrease}
+                            className="w-8 h-8 sm:w-9 sm:h-9 rounded-sm border border-[#2B533F]/20 hover:border-[#2B533F] hover:bg-[#2B533F]/8 disabled:opacity-35 inline-flex items-center justify-center text-[#182B21] transition-colors cursor-pointer disabled:cursor-not-allowed"
+                          >
+                            <Minus className="w-3.5 h-3.5" />
+                          </button>
+                          <input
+                            id="booking-children"
+                            type="number"
+                            inputMode="numeric"
+                            min={0}
+                            max={maxChildren}
+                            value={childrenInput}
+                            disabled={maxChildren === 0}
+                            onFocus={(e) => e.currentTarget.select()}
+                            onChange={(e) => handleChildrenInputChange(e.target.value)}
+                            onBlur={handleChildrenInputBlur}
+                            aria-label={t.childrenUnder10AriaInput}
+                            className="w-11 sm:w-12 h-8 sm:h-9 px-1 text-center bg-[#FBF9F4] border border-[#2B533F]/22 focus:border-[#2B533F] rounded-sm text-sm font-medium text-[#182B21] tabular-nums disabled:opacity-45 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none transition-colors"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => updateChildrenCount(childrenUnder10 + 1)}
+                            disabled={childrenUnder10 >= maxChildren}
+                            aria-label={t.childrenUnder10AriaIncrease}
+                            className="w-8 h-8 sm:w-9 sm:h-9 rounded-sm border border-[#2B533F]/20 hover:border-[#2B533F] hover:bg-[#2B533F]/8 disabled:opacity-35 inline-flex items-center justify-center text-[#182B21] transition-colors cursor-pointer disabled:cursor-not-allowed"
+                          >
+                            <Plus className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>

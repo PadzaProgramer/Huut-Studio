@@ -1,6 +1,12 @@
 import { Language, GalleryCategory } from './media';
 
 export interface Translations {
+  seo: {
+    title: string;
+    description: string;
+    ogTitle: string;
+    ogDescription: string;
+  };
   nav: {
     gallery: string;
     homes: string;
@@ -89,6 +95,34 @@ export interface Translations {
     title: string;
     subtitle: string;
   };
+  locationSection: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    addressLabel: string;
+    loadMapBtn: string;
+    openMapsBtn: string;
+    mapPreviewNote: string;
+    distancesTitle: string;
+    swipeHint: string;
+    distances: Array<{
+      id: string;
+      place: string;
+      time: string;
+      detail: string;
+      icon: 'center' | 'gondola' | 'shop' | 'dining' | 'city' | 'highway' | 'airport';
+    }>;
+  };
+  faq: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: Array<{
+      id: string;
+      question: string;
+      answer: string;
+    }>;
+  };
   testimonials: {
     eyebrow: string;
     title: string;
@@ -121,6 +155,11 @@ export interface Translations {
     guests: string;
     guestSingular: string;
     guestPlural: string;
+    childrenUnder10Label: string;
+    childrenUnder10Summary: string;
+    childrenUnder10AriaDecrease: string;
+    childrenUnder10AriaIncrease: string;
+    childrenUnder10AriaInput: string;
     fullName: string;
     fullNamePlaceholder: string;
     contact: string;
@@ -188,6 +227,14 @@ export interface Translations {
 
 export const TRANSLATIONS: Record<Language, Translations> = {
   sr: {
+    seo: {
+      title: 'Huut Vacation Homes Zlatibor – Planinske kuće u Gajevima',
+      description:
+        'Moderne planinske kuće u Gajevima na 6 minuta od centra Zlatibora. Ocena 9.9/10, 2 spavaće sobe, do 6 gostiju, pet-friendly bez doplate. Rezervišite direktno.',
+      ogTitle: 'Huut Vacation Homes Zlatibor – Planinske kuće u Gajevima',
+      ogDescription:
+        'Moderne planinske kuće u Gajevima na 6 minuta od centra Zlatibora. Ocena 9.9/10, do 6 gostiju, pet-friendly bez doplate. Rezervišite direktno kod domaćina.',
+    },
     nav: {
       gallery: 'Galerija',
       homes: 'Smeštaj',
@@ -306,6 +353,125 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       title: 'Četiri lica iste tišine',
       subtitle: 'Izaberite godišnje doba i pogledajte stvarnu atmosferu u Huut kućicama na Zlatiboru.',
     },
+    locationSection: {
+      eyebrow: 'Lokacija i okolina',
+      title: 'Gajevi bb — na 6 minuta od centra Zlatibora',
+      subtitle:
+        'Smeštene na otvorenoj padini u mirnom naselju Gajevi, Huut kućice pružaju potpuni mir bez gužve, dok su centar Zlatibora, Gold Gondola i prodavnice udaljeni svega nekoliko minuta vožnje.',
+      addressLabel: 'Gajevi bb, 31315 Zlatibor · 43.729° N, 19.701° E',
+      loadMapBtn: 'Učitaj interaktivnu mapu',
+      openMapsBtn: 'Otvori u Google Maps',
+      mapPreviewNote: 'Kliknite za prikaz interaktivne Google mape lokacije',
+      distancesTitle: 'Udaljenost automobilom',
+      swipeHint: 'Prevuci kartice za sve udaljenosti',
+      distances: [
+        {
+          id: 'center',
+          place: 'Centar Zlatibora',
+          time: '6 min autom',
+          detail: 'oko 3,8 km · jezero i šetalište',
+          icon: 'center',
+        },
+        {
+          id: 'gondola',
+          place: 'Gold Gondola',
+          time: '7 min autom',
+          detail: 'oko 4,2 km · polazna stanica ka Torniku',
+          icon: 'gondola',
+        },
+        {
+          id: 'shop',
+          place: 'Najbliža prodavnica',
+          time: '4 min autom',
+          detail: 'oko 2,2 km · market i pekara',
+          icon: 'shop',
+        },
+        {
+          id: 'dining',
+          place: 'Restorani i kafići',
+          time: '5–7 min autom',
+          detail: 'domaća kuhinja i restorani u centru',
+          icon: 'dining',
+        },
+        {
+          id: 'uzice',
+          place: 'Užice',
+          time: '25 min autom',
+          detail: 'oko 24 km · magistralnim putem',
+          icon: 'city',
+        },
+        {
+          id: 'belgrade',
+          place: 'Beograd',
+          time: '~2h 45 min',
+          detail: 'oko 225 km · auto-putem Miloš Veliki',
+          icon: 'highway',
+        },
+        {
+          id: 'airport',
+          place: 'Aerodrom Nikola Tesla',
+          time: '~2h 50 min',
+          detail: 'oko 230 km · Beograd (BEG)',
+          icon: 'airport',
+        },
+      ],
+    },
+    faq: {
+      eyebrow: 'Česta pitanja',
+      title: 'Sve što je važno pre dolaska',
+      subtitle:
+        'Kratki i jasni odgovori o boravku sa ljubimcima, zimskom prilazu, parkingu, grejanju i uslovima direktne rezervacije.',
+      items: [
+        {
+          id: 'pets',
+          question: 'Da li su kućni ljubimci dozvoljeni i da li postoji doplata?',
+          answer:
+            'Da, kućni ljubimci su dobrodošli u Huut kućicama bez ikakve doplate. Odmah ispred objekta prostiru se otvorene livade pogodne za šetnju, samo vas molimo da najavite dolazak sa ljubimcem prilikom upita.',
+        },
+        {
+          id: 'parking',
+          question: 'Da li objekat ima obezbeđen privatan parking?',
+          answer:
+            'Svaka kuća ima besplatan privatan parking direktno u okviru objekta, bez potrebe za prethodnom rezervacijom mesta.',
+        },
+        {
+          id: 'wifi',
+          question: 'Kakav je Wi-Fi internet i da li je pogodan za rad na daljinu?',
+          answer:
+            'Gosti su Wi-Fi ocenili sa 9.7/10. Konekcija je stabilna i brza za video pozive, rad na daljinu i striming sadržaja u svim prostorijama.',
+        },
+        {
+          id: 'heating',
+          question: 'Kako funkcioniše grejanje tokom zime?',
+          answer:
+            'Kuće su odlično termoizolovane i opremljene pouzdanim grejanjem sa regulacijom temperature, tako da je prostor topao i prijatan i kada su na Zlatiboru niske zimske temperature.',
+        },
+        {
+          id: 'winter-road',
+          question: 'Kakav je prilazni put do Gajeva kada padne sneg?',
+          answer:
+            'Prilaz do Gajeva se redovno čisti tokom zimske sezone i prohodan je za standardna putnička vozila sa obaveznim zimskim gumama. U slučaju jačih snežnih padavina domaćin je dostupan za savet oko dolaska.',
+        },
+        {
+          id: 'min-stay',
+          question: 'Koliki je minimalan broj noćenja?',
+          answer:
+            'Standardan minimalan boravak je 2 noćenja, dok je tokom praznika, zimskog raspusta i špica letnje sezone minimalan boravak 3 ili 4 noćenja.',
+        },
+        {
+          id: 'cancellation',
+          question: 'Kakva je politika otkazivanja za direktne rezervacije?',
+          answer:
+            'Besplatno otkazivanje ili pomeranje termina mogući su do 7 dana pre datuma dolaska. Za praznične termine uslovi se jasno potvrđuju sa domaćinom pre konačnog dogovora.',
+        },
+        {
+          id: 'children',
+          question: 'Da li su kućice pogodne za boravak sa decom?',
+          answer:
+            'Da, kuće primaju do 6 osoba, imaju dve odvojene spavaće sobe, opremljenu kuhinju, mirno dvorište sa dečijom ljuljaškom i otvorene livade daleko od saobraćaja.',
+        },
+      ],
+    },
     testimonials: {
       eyebrow: 'Utisci gostiju',
       title: 'Reči onih koji su pronašli svoj mir',
@@ -390,6 +556,11 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       guests: 'Broj gostiju',
       guestSingular: 'gost',
       guestPlural: 'gostiju',
+      childrenUnder10Label: 'Od toga dece do 10 godina',
+      childrenUnder10Summary: 'od toga dece do 10 god.:',
+      childrenUnder10AriaDecrease: 'Smanji broj dece do 10 godina',
+      childrenUnder10AriaIncrease: 'Povećaj broj dece do 10 godina',
+      childrenUnder10AriaInput: 'Broj dece do 10 godina',
       fullName: 'Ime i prezime',
       fullNamePlaceholder: 'Vaše ime i prezime',
       contact: 'Telefon ili e-mail',
@@ -482,6 +653,14 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
   },
   en: {
+    seo: {
+      title: 'Huut Vacation Homes Zlatibor – Mountain Cabins in Gajevi',
+      description:
+        'Modern mountain vacation homes in Gajevi, 6 minutes from Zlatibor center. Rated 9.9/10, 2 bedrooms, up to 6 guests, free pets & parking. Book directly.',
+      ogTitle: 'Huut Vacation Homes Zlatibor – Mountain Cabins in Gajevi',
+      ogDescription:
+        'Modern mountain vacation homes in Gajevi, 6 minutes from Zlatibor center. Rated 9.9/10, up to 6 guests, pet-friendly free of charge. Book directly with the hosts.',
+    },
     nav: {
       gallery: 'Gallery',
       homes: 'The Homes',
@@ -600,6 +779,125 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       title: 'Four expressions of one retreat',
       subtitle: 'Select a season to preview the real atmosphere awaiting you at Huut Vacation Homes.',
     },
+    locationSection: {
+      eyebrow: 'Location & Surroundings',
+      title: 'Gajevi bb — 6 minutes from Zlatibor center',
+      subtitle:
+        'Set on a quiet open hillside in Gajevi, Huut homes offer uninterrupted mountain stillness away from town crowds while keeping Zlatibor center, Gold Gondola, and shops minutes away.',
+      addressLabel: 'Gajevi bb, 31315 Zlatibor · 43.729° N, 19.701° E',
+      loadMapBtn: 'Load Interactive Map',
+      openMapsBtn: 'Open in Google Maps',
+      mapPreviewNote: 'Click to load the interactive Google Map for our exact coordinates',
+      distancesTitle: 'Driving distances',
+      swipeHint: 'Swipe cards for all distances',
+      distances: [
+        {
+          id: 'center',
+          place: 'Zlatibor Center',
+          time: '6 min by car',
+          detail: 'approx. 3.8 km · lake & promenade',
+          icon: 'center',
+        },
+        {
+          id: 'gondola',
+          place: 'Gold Gondola',
+          time: '7 min by car',
+          detail: 'approx. 4.2 km · base station to Tornik',
+          icon: 'gondola',
+        },
+        {
+          id: 'shop',
+          place: 'Nearest Grocery Store',
+          time: '4 min by car',
+          detail: 'approx. 2.2 km · market & bakery',
+          icon: 'shop',
+        },
+        {
+          id: 'dining',
+          place: 'Restaurants & Cafés',
+          time: '5–7 min by car',
+          detail: 'traditional dining & cafés in center',
+          icon: 'dining',
+        },
+        {
+          id: 'uzice',
+          place: 'Užice',
+          time: '25 min by car',
+          detail: 'approx. 24 km · main regional road',
+          icon: 'city',
+        },
+        {
+          id: 'belgrade',
+          place: 'Belgrade',
+          time: '~2h 45 min',
+          detail: 'approx. 225 km · Miloš Veliki highway',
+          icon: 'highway',
+        },
+        {
+          id: 'airport',
+          place: 'Nikola Tesla Airport',
+          time: '~2h 50 min',
+          detail: 'approx. 230 km · Belgrade (BEG)',
+          icon: 'airport',
+        },
+      ],
+    },
+    faq: {
+      eyebrow: 'Frequently Asked Questions',
+      title: 'Everything to know before arrival',
+      subtitle:
+        'Clear answers about bringing pets, winter road access, private parking, heating, and direct booking terms.',
+      items: [
+        {
+          id: 'pets',
+          question: 'Are pets allowed and is there an extra fee?',
+          answer:
+            'Yes, pets are warmly welcomed at Huut Vacation Homes free of charge. Open mountain meadows start right outside the door — just let us know when sending your inquiry.',
+        },
+        {
+          id: 'parking',
+          question: 'Is private parking available on site?',
+          answer:
+            'Each home comes with free private on-site parking directly next to the property, with no reservation needed.',
+        },
+        {
+          id: 'wifi',
+          question: 'How reliable is the Wi-Fi for remote work?',
+          answer:
+            'Guests rate our free Wi-Fi 9.7/10. The connection is fast and stable for video calls, remote work, and streaming throughout the house.',
+        },
+        {
+          id: 'heating',
+          question: 'How does heating work during winter?',
+          answer:
+            'The homes are thoroughly insulated and equipped with reliable, adjustable heating so every room stays warm and comfortable even during sub-zero Zlatibor winters.',
+        },
+        {
+          id: 'winter-road',
+          question: 'Is the access road to Gajevi passable in snow?',
+          answer:
+            'The access road to Gajevi is cleared regularly throughout winter and is passable for standard passenger cars equipped with winter tires. During heavy snowfall, the hosts are on hand to assist with arrival tips.',
+        },
+        {
+          id: 'min-stay',
+          question: 'What is the minimum stay requirement?',
+          answer:
+            'The standard minimum stay is 2 nights. During public holidays, winter break, and peak summer season, the minimum stay is 3 to 4 nights.',
+        },
+        {
+          id: 'cancellation',
+          question: 'What is the cancellation policy for direct bookings?',
+          answer:
+            'Free cancellation or date rescheduling is available up to 7 days prior to arrival. Terms for holiday periods are agreed clearly with the host before finalizing.',
+        },
+        {
+          id: 'children',
+          question: 'Are the homes suitable for families with children?',
+          answer:
+            'Yes, each home accommodates up to 6 guests with two separate bedrooms, a full kitchen, a quiet private yard with a children’s swing, and open meadows away from traffic.',
+        },
+      ],
+    },
     testimonials: {
       eyebrow: 'Guest Impressions',
       title: 'Words from those who found stillness',
@@ -684,6 +982,11 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       guests: 'Guests',
       guestSingular: 'guest',
       guestPlural: 'guests',
+      childrenUnder10Label: 'Of which children under 10',
+      childrenUnder10Summary: 'of which children under 10:',
+      childrenUnder10AriaDecrease: 'Decrease children under 10',
+      childrenUnder10AriaIncrease: 'Increase children under 10',
+      childrenUnder10AriaInput: 'Number of children under 10',
       fullName: 'Full Name',
       fullNamePlaceholder: 'Your full name',
       contact: 'Phone or Email',

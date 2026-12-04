@@ -17,7 +17,7 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ lang, t, nav, weather }) => {
   return (
     <footer
-      id="location"
+      id="weather-location"
       className="bg-[#162B20] text-[#F7F4EC] border-t border-[#C6A65F]/20 pb-[72px] lg:pb-0"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-20 lg:py-24">

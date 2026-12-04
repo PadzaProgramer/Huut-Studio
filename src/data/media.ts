@@ -6,7 +6,14 @@ export type SeasonKey = 'winter' | 'spring' | 'summer' | 'autumn';
 
 export const BRAND_LINKS = {
   brandName: 'Huut Vacation Homes Zlatibor',
+  // TODO: Upiši konačan produkcijski domen sajta (bez kose crte na kraju)
+  siteUrl: 'https://huutzlatibor.rs',
+  ogImagePath: '/assets/aistudio/769111006_71fcab8e.jpg',
   address: 'Gajevi bb, 31315 Zlatibor, Srbija',
+  geo: {
+    lat: 43.729,
+    lng: 19.701,
+  },
   location: {
     sr: 'Gajevi, Zlatibor, Srbija',
     en: 'Gajevi, Zlatibor, Serbia',
@@ -14,6 +21,7 @@ export const BRAND_LINKS = {
   bookingRating: '9.9',
   bookingReviewCount: 175,
   googleMapsUrl: 'https://maps.app.goo.gl/zZ317d2ebybZ8Hjx5',
+  googleMapsEmbedUrl: 'https://maps.google.com/maps?q=43.729,19.701&z=14&output=embed',
   instagramReelsUrl: 'https://www.instagram.com/huut_zlatibor/reels/?hl=en',
   instagramHandle: '@huut_zlatibor',
   // TODO: Proveri i po potrebi izmeni WhatsApp broj (format bez + i razmaka)

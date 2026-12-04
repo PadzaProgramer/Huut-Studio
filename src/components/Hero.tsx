@@ -139,7 +139,7 @@ export const Hero: React.FC<HeroProps> = ({
     <section
       ref={sectionRef}
       id="top"
-      className="relative min-h-[90svh] sm:min-h-[100svh] w-full overflow-hidden bg-black text-[#F7F4EC] flex flex-col justify-end isolate"
+      className="relative min-h-[90svh] sm:min-h-[100svh] w-full overflow-hidden bg-black text-[#F7F4EC] flex flex-col isolate"
     >
       {/* Background Video Stage: 3 side-by-side auto-playing videos on desktop, 1 switchable auto-playing video on mobile */}
       <div className="absolute inset-0 overflow-hidden">
@@ -180,31 +180,33 @@ export const Hero: React.FC<HeroProps> = ({
         <HeroWeatherInline lang={lang} weather={weather} />
       </div>
 
-      {/* Mobile / Tablet Slider Chevrons (< 1024px) */}
-      {!isDesktop && REELS_DATA.length > 1 && (
-        <>
-          <button
-            type="button"
-            onClick={handlePrevMobileVideo}
-            aria-label={t.prevVideo}
-            className="absolute left-2 sm:left-5 top-[36%] -translate-y-1/2 z-20 min-w-[44px] min-h-[44px] text-white opacity-70 hover:opacity-100 active:scale-95 inline-flex items-center justify-center transition-all duration-200 drop-shadow-[0_1px_5px_rgba(0,0,0,0.65)] cursor-pointer"
-          >
-            <ChevronLeft className="w-7 h-7" strokeWidth={1.35} />
-          </button>
+      {/* Upper Spacer & Mobile/Tablet Slider Chevrons (< 1024px) centered exactly between the top navbar logo and the middle Hero emblem */}
+      <div className="relative z-20 flex-1 min-h-[124px] sm:min-h-[140px] pt-[72px] sm:pt-[80px] flex items-center justify-between px-2 sm:px-5 pointer-events-none">
+        {!isDesktop && REELS_DATA.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={handlePrevMobileVideo}
+              aria-label={t.prevVideo}
+              className="pointer-events-auto min-w-[44px] min-h-[44px] text-white opacity-70 hover:opacity-100 active:scale-95 inline-flex items-center justify-center transition-all duration-200 drop-shadow-[0_1px_5px_rgba(0,0,0,0.65)] cursor-pointer"
+            >
+              <ChevronLeft className="w-7 h-7" strokeWidth={1.35} />
+            </button>
 
-          <button
-            type="button"
-            onClick={handleNextMobileVideo}
-            aria-label={t.nextVideo}
-            className="absolute right-2 sm:right-5 top-[36%] -translate-y-1/2 z-20 min-w-[44px] min-h-[44px] text-white opacity-70 hover:opacity-100 active:scale-95 inline-flex items-center justify-center transition-all duration-200 drop-shadow-[0_1px_5px_rgba(0,0,0,0.65)] cursor-pointer"
-          >
-            <ChevronRight className="w-7 h-7" strokeWidth={1.35} />
-          </button>
-        </>
-      )}
+            <button
+              type="button"
+              onClick={handleNextMobileVideo}
+              aria-label={t.nextVideo}
+              className="pointer-events-auto min-w-[44px] min-h-[44px] text-white opacity-70 hover:opacity-100 active:scale-95 inline-flex items-center justify-center transition-all duration-200 drop-shadow-[0_1px_5px_rgba(0,0,0,0.65)] cursor-pointer"
+            >
+              <ChevronRight className="w-7 h-7" strokeWidth={1.35} />
+            </button>
+          </>
+        )}
+      </div>
 
       {/* Editorial Foreground Content */}
-      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 pb-10 sm:pb-20 pt-24 sm:pt-32">
+      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 pb-10 sm:pb-20 pt-2 sm:pt-4">
         <div className="max-w-3xl [text-shadow:0_2px_14px_rgba(0,0,0,0.65)]">
           {/* Official HUUT emblem & unboxed location metadata */}
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 sm:gap-3 text-[11px] sm:text-[13px] tracking-[0.16em] sm:tracking-[0.18em] uppercase text-[#F7F4EC]/95 mb-4 sm:mb-6">

@@ -6,16 +6,6 @@ import { HuutLogo } from './HuutLogo';
 import { HeroWeatherInline } from './WeatherWidget';
 import { ZlatiborWeatherState } from '../hooks/useZlatiborWeather';
 
-interface NetworkInformationLike {
-  saveData?: boolean;
-  addEventListener?: (type: string, listener: () => void) => void;
-  removeEventListener?: (type: string, listener: () => void) => void;
-}
-
-interface NavigatorWithConnection extends Navigator {
-  connection?: NetworkInformationLike;
-}
-
 interface HeroProps {
   lang: Language;
   t: Translations['hero'];
@@ -28,23 +18,17 @@ interface HeroVideoPanelProps {
   reel: ReelItem;
   lang: Language;
   shouldPlay: boolean;
-  loadVideo: boolean;
   isPrimaryPoster?: boolean;
-  onActivate?: () => void;
 }
 
 /**
- * Lightweight video/poster tile:
- * - Renders only an eager poster image until `loadVideo` becomes true.
- * - Uses native `<video preload="none" poster={reel.posterUrl}>` once activated.
+ * Full-bleed auto-playing ambient Hero video tile with native poster and zero-flash fallback.
  */
 const HeroVideoPanel: React.FC<HeroVideoPanelProps> = ({
   reel,
   lang,
   shouldPlay,
-  loadVideo,
   isPrimaryPoster = false,
-  onActivate,
 }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [videoFailed, setVideoFailed] = useState(false);
@@ -55,24 +39,18 @@ const HeroVideoPanel: React.FC<HeroVideoPanelProps> = ({
 
   useEffect(() => {
     const vid = videoRef.current;
-    if (!vid || !loadVideo || videoFailed) return;
+    if (!vid || videoFailed) return;
 
     if (shouldPlay) {
       vid.play().catch(() => {});
     } else {
       vid.pause();
     }
-  }, [shouldPlay, loadVideo, videoFailed, reel.id]);
-
-  const showStaticPoster = !loadVideo || videoFailed;
+  }, [shouldPlay, videoFailed, reel.id]);
 
   return (
-    <div
-      className="relative w-full h-full overflow-hidden bg-black"
-      onMouseEnter={onActivate}
-      onClick={onActivate}
-    >
-      {showStaticPoster ? (
+    <div className="relative w-full h-full overflow-hidden bg-black">
+      {videoFailed ? (
         <img
           src={reel.posterUrl}
           alt={reel.title[lang]}
@@ -91,27 +69,17 @@ const HeroVideoPanel: React.FC<HeroVideoPanelProps> = ({
           ref={videoRef}
           src={reel.videoUrl}
           poster={reel.posterUrl}
+          autoPlay
           muted
           loop
           playsInline
-          preload="none"
+          preload="auto"
           onError={() => setVideoFailed(true)}
           className="absolute inset-0 w-full h-full object-cover object-center scale-[1.04]"
         />
       )}
     </div>
   );
-};
-
-const getSaveDataEnabled = (): boolean => {
-  if (typeof navigator === 'undefined') return false;
-  const conn = (navigator as NavigatorWithConnection).connection;
-  return Boolean(conn?.saveData);
-};
-
-const getReducedMotionEnabled = (): boolean => {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 };
 
 export const Hero: React.FC<HeroProps> = ({
@@ -124,38 +92,11 @@ export const Hero: React.FC<HeroProps> = ({
   const sectionRef = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(true);
   const [mobileVideoIndex, setMobileVideoIndex] = useState(0);
-  const [mobileVideoRequested, setMobileVideoRequested] = useState(false);
-  const [activatedDesktopPanels, setActivatedDesktopPanels] = useState<Record<number, boolean>>({
-    0: true,
-  });
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
   );
-  const [posterOnlyMode, setPosterOnlyMode] = useState<boolean>(
-    () => getSaveDataEnabled() || getReducedMotionEnabled()
-  );
 
-  // Respect prefers-reduced-motion and navigator.connection.saveData at all times
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const motionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const conn = (navigator as NavigatorWithConnection).connection;
-
-    const updatePreferences = () => {
-      setPosterOnlyMode(Boolean(conn?.saveData) || motionMq.matches);
-    };
-
-    updatePreferences();
-    motionMq.addEventListener('change', updatePreferences);
-    conn?.addEventListener?.('change', updatePreferences);
-
-    return () => {
-      motionMq.removeEventListener('change', updatePreferences);
-      conn?.removeEventListener?.('change', updatePreferences);
-    };
-  }, []);
-
-  // Match desktop triptych (>= 1024px) vs mobile single background (< 1024px)
+  // Match desktop triptych (>= 1024px) vs mobile single background video (< 1024px)
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const mq = window.matchMedia('(min-width: 1024px)');
@@ -165,7 +106,7 @@ export const Hero: React.FC<HeroProps> = ({
     return () => mq.removeEventListener('change', update);
   }, []);
 
-  // Pause active Hero video when scrolled out of view
+  // Pause Hero background videos when scrolled completely out of view
   useEffect(() => {
     const node = sectionRef.current;
     if (!node || typeof IntersectionObserver === 'undefined') return;
@@ -183,21 +124,14 @@ export const Hero: React.FC<HeroProps> = ({
     return () => observer.disconnect();
   }, []);
 
-  const shouldPlay = inView && !pauseVideo && !posterOnlyMode;
+  const shouldPlay = inView && !pauseVideo;
   const activeMobileReel = REELS_DATA[mobileVideoIndex] ?? REELS_DATA[0];
 
-  const handleActivateDesktopPanel = (index: number) => {
-    if (posterOnlyMode) return;
-    setActivatedDesktopPanels((prev) => (prev[index] ? prev : { ...prev, [index]: true }));
-  };
-
   const handlePrevMobileVideo = () => {
-    setMobileVideoRequested(false);
     setMobileVideoIndex((prev) => (prev - 1 + REELS_DATA.length) % REELS_DATA.length);
   };
 
   const handleNextMobileVideo = () => {
-    setMobileVideoRequested(false);
     setMobileVideoIndex((prev) => (prev + 1) % REELS_DATA.length);
   };
 
@@ -207,35 +141,26 @@ export const Hero: React.FC<HeroProps> = ({
       id="top"
       className="relative min-h-[90svh] sm:min-h-[100svh] w-full overflow-hidden bg-black text-[#F7F4EC] flex flex-col justify-end isolate"
     >
-      {/* Background Video Stage:
-          - Desktop: 3-column triptych; only 1st video auto-plays, 2nd & 3rd stay static posters until hover/click.
-          - Mobile: poster + discreet Play button (no autoplay; video loads only on tap).
-          - Save-Data / Reduced-Motion: always static poster only. */}
+      {/* Background Video Stage: 3 side-by-side auto-playing videos on desktop, 1 switchable auto-playing video on mobile */}
       <div className="absolute inset-0 overflow-hidden">
         {isDesktop ? (
           <div className="grid grid-cols-3 w-full h-full divide-x divide-white/10">
-            {REELS_DATA.map((reel, idx) => {
-              const isPanelActive = !posterOnlyMode && Boolean(activatedDesktopPanels[idx]);
-              return (
-                <HeroVideoPanel
-                  key={reel.id}
-                  reel={reel}
-                  lang={lang}
-                  isPrimaryPoster={idx === 0}
-                  loadVideo={isPanelActive}
-                  shouldPlay={shouldPlay && isPanelActive}
-                  onActivate={idx > 0 ? () => handleActivateDesktopPanel(idx) : undefined}
-                />
-              );
-            })}
+            {REELS_DATA.map((reel, idx) => (
+              <HeroVideoPanel
+                key={reel.id}
+                reel={reel}
+                lang={lang}
+                isPrimaryPoster={idx === 0}
+                shouldPlay={shouldPlay}
+              />
+            ))}
           </div>
         ) : (
           <HeroVideoPanel
             reel={activeMobileReel}
             lang={lang}
             isPrimaryPoster
-            loadVideo={!posterOnlyMode && mobileVideoRequested}
-            shouldPlay={shouldPlay && mobileVideoRequested}
+            shouldPlay={shouldPlay}
           />
         )}
 
@@ -250,52 +175,37 @@ export const Hero: React.FC<HeroProps> = ({
         />
       </div>
 
-      {/* Subtle minimalist top-right weather indicator (replaces 01 / 03 slide pill) */}
+      {/* Subtle minimalist top-right weather indicator */}
       <div className="absolute top-[76px] sm:top-[84px] right-5 sm:right-8 lg:right-12 z-20">
         <HeroWeatherInline lang={lang} weather={weather} />
       </div>
 
-      {/* Mobile / Tablet Controls (< 1024px): Discreet Play button + clean bare chevron arrows */}
-      {!isDesktop && (
+      {/* Mobile / Tablet Slider Chevrons (< 1024px) */}
+      {!isDesktop && REELS_DATA.length > 1 && (
         <>
-          {!posterOnlyMode && !mobileVideoRequested && (
-            <button
-              type="button"
-              onClick={() => setMobileVideoRequested(true)}
-              aria-label={lang === 'sr' ? 'Pusti pozadinski video' : 'Play background video'}
-              className="absolute left-1/2 top-[36%] -translate-x-1/2 -translate-y-1/2 z-20 w-14 h-14 rounded-full bg-black/45 hover:bg-black/65 active:scale-95 backdrop-blur-md border border-white/30 text-white inline-flex items-center justify-center transition-all cursor-pointer"
-            >
-              <Play className="w-5 h-5 fill-current text-[#C6A65F] ml-0.5" />
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={handlePrevMobileVideo}
+            aria-label={t.prevVideo}
+            className="absolute left-2 sm:left-5 top-[36%] -translate-y-1/2 z-20 min-w-[44px] min-h-[44px] text-white opacity-70 hover:opacity-100 active:scale-95 inline-flex items-center justify-center transition-all duration-200 drop-shadow-[0_1px_5px_rgba(0,0,0,0.65)] cursor-pointer"
+          >
+            <ChevronLeft className="w-7 h-7" strokeWidth={1.35} />
+          </button>
 
-          {REELS_DATA.length > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={handlePrevMobileVideo}
-                aria-label={t.prevVideo}
-                className="absolute left-2 sm:left-5 top-[36%] -translate-y-1/2 z-20 min-w-[44px] min-h-[44px] text-white opacity-70 hover:opacity-100 active:scale-95 inline-flex items-center justify-center transition-all duration-200 drop-shadow-[0_1px_5px_rgba(0,0,0,0.65)] cursor-pointer"
-              >
-                <ChevronLeft className="w-7 h-7" strokeWidth={1.35} />
-              </button>
-
-              <button
-                type="button"
-                onClick={handleNextMobileVideo}
-                aria-label={t.nextVideo}
-                className="absolute right-2 sm:right-5 top-[36%] -translate-y-1/2 z-20 min-w-[44px] min-h-[44px] text-white opacity-70 hover:opacity-100 active:scale-95 inline-flex items-center justify-center transition-all duration-200 drop-shadow-[0_1px_5px_rgba(0,0,0,0.65)] cursor-pointer"
-              >
-                <ChevronRight className="w-7 h-7" strokeWidth={1.35} />
-              </button>
-            </>
-          )}
+          <button
+            type="button"
+            onClick={handleNextMobileVideo}
+            aria-label={t.nextVideo}
+            className="absolute right-2 sm:right-5 top-[36%] -translate-y-1/2 z-20 min-w-[44px] min-h-[44px] text-white opacity-70 hover:opacity-100 active:scale-95 inline-flex items-center justify-center transition-all duration-200 drop-shadow-[0_1px_5px_rgba(0,0,0,0.65)] cursor-pointer"
+          >
+            <ChevronRight className="w-7 h-7" strokeWidth={1.35} />
+          </button>
         </>
       )}
 
-      {/* Editorial Foreground Content (pointer-events-none wrapper preserves hover/click on desktop right panels) */}
-      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 pb-10 sm:pb-20 pt-24 sm:pt-32 pointer-events-none">
-        <div className="max-w-3xl [text-shadow:0_2px_14px_rgba(0,0,0,0.65)] pointer-events-auto">
+      {/* Editorial Foreground Content */}
+      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 pb-10 sm:pb-20 pt-24 sm:pt-32">
+        <div className="max-w-3xl [text-shadow:0_2px_14px_rgba(0,0,0,0.65)]">
           {/* Official HUUT emblem & unboxed location metadata */}
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 sm:gap-3 text-[11px] sm:text-[13px] tracking-[0.16em] sm:tracking-[0.18em] uppercase text-[#F7F4EC]/95 mb-4 sm:mb-6">
             <HuutLogo variant="emblem" tone="light" />
@@ -354,7 +264,7 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="hidden sm:flex items-center justify-end mt-10">
           <a
             href="#gallery"
-            className="pointer-events-auto inline-flex items-center gap-2.5 text-xs tracking-[0.22em] uppercase text-[#F7F4EC]/80 hover:text-[#C6A65F] transition-colors duration-200"
+            className="inline-flex items-center gap-2.5 text-xs tracking-[0.22em] uppercase text-[#F7F4EC]/80 hover:text-[#C6A65F] transition-colors duration-200"
           >
             <span>{t.scrollLabel}</span>
             <ArrowDown className="w-3.5 h-3.5" strokeWidth={1.6} />

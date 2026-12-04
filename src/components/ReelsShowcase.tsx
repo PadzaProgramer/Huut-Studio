@@ -12,7 +12,6 @@ import {
 } from 'lucide-react';
 import { BRAND_LINKS, Language, REELS_DATA, ReelItem } from '../data/media';
 import { Translations } from '../data/translations';
-import { Reveal } from './Reveal';
 
 interface ReelsShowcaseProps {
   lang: Language;
@@ -273,63 +272,54 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({
   };
 
   return (
-    <section
-      id="reels"
-      className="bg-[#162B20] text-[#F7F4EC] py-12 sm:py-20 lg:py-28 border-t border-[#C6A65F]/20"
-    >
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        {/* Editorial Header */}
-        <Reveal>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 lg:gap-8 mb-6 sm:mb-12 lg:mb-14">
-            <div className="max-w-2xl">
-              <p className="text-xs tracking-[0.22em] uppercase text-[#C6A65F] font-medium mb-2 sm:mb-3">
-                {t.eyebrow}
-              </p>
-              <h2
-                className="font-editorial font-normal text-[#F7F4EC] leading-[1.08]"
-                style={{ fontSize: 'clamp(1.95rem, 3.8vw, 3.4rem)' }}
-              >
-                {t.title}
-              </h2>
-              <p className="mt-2.5 sm:mt-4 text-xs sm:text-[15px] text-[#F7F4EC]/75 leading-relaxed font-light max-w-xl">
-                {t.subtitle}
-              </p>
-            </div>
+    <div>
+      {/* Embedded Editorial Sub-header: Kadrovi iz našeg dana */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5 sm:mb-8 pb-5 border-b border-[#2B533F]/14">
+        <div className="max-w-2xl">
+          <p className="text-[11px] sm:text-xs tracking-[0.2em] uppercase text-[#8C6F30] font-semibold mb-1.5">
+            {t.eyebrow}
+          </p>
+          <h3
+            className="font-editorial font-normal text-[#182B21] leading-[1.1]"
+            style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.4rem)' }}
+          >
+            {t.title}
+          </h3>
+          <p className="mt-1.5 text-xs sm:text-sm text-[#4D6357] leading-relaxed max-w-xl">
+            {t.subtitle}
+          </p>
+        </div>
 
-            <a
-              href={BRAND_LINKS.instagramReelsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 sm:gap-2.5 px-4 sm:px-6 py-2.5 sm:py-3.5 min-h-[44px] border border-[#C6A65F]/35 hover:border-[#C6A65F] bg-[#2B533F]/50 hover:bg-[#2B533F] text-[#F7F4EC] text-xs sm:text-sm font-medium tracking-wide rounded-sm transition-colors duration-200 whitespace-nowrap shrink-0 self-start lg:self-end"
-            >
-              <Instagram className="w-4 h-4 text-[#C6A65F]" strokeWidth={1.7} />
-              <span>{t.followCta}</span>
-              <ExternalLink className="w-3.5 h-3.5 opacity-60" strokeWidth={1.6} />
-            </a>
-          </div>
-        </Reveal>
+        <a
+          href={BRAND_LINKS.instagramReelsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 min-h-[42px] border border-[#2B533F]/25 hover:border-[#2B533F] bg-[#ECE7D9]/70 hover:bg-[#2B533F] text-[#182B21] hover:text-[#F7F4EC] text-xs sm:text-[13px] font-medium tracking-wide rounded-sm transition-colors duration-200 whitespace-nowrap shrink-0 self-start sm:self-end"
+        >
+          <Instagram className="w-4 h-4 text-[#8C6F30] shrink-0" strokeWidth={1.7} />
+          <span>{t.followCta}</span>
+          <ExternalLink className="w-3.5 h-3.5 opacity-60 shrink-0" strokeWidth={1.6} />
+        </a>
+      </div>
 
-        {/* Mobile swipe hint */}
-        <p className="lg:hidden text-[11px] uppercase tracking-[0.16em] text-[#C6A65F]/80 mb-3">
-          {t.swipeHint}
-        </p>
+      {/* Mobile swipe hint */}
+      <p className="lg:hidden text-[11px] uppercase tracking-[0.16em] text-[#4D6357] mb-3">
+        {t.swipeHint}
+      </p>
 
-        {/* Horizontal snap-scroll carousel on mobile, balanced 3-column editorial grid on desktop */}
-        <Reveal delayMs={120}>
-          <div className="flex lg:grid lg:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2 -mx-5 px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0">
-            {REELS_DATA.map((reel, idx) => (
-              <ReelCard
-                key={reel.id}
-                reel={reel}
-                index={idx}
-                lang={lang}
-                watchLabel={t.watchLabel}
-                pausePreview={activeIndex !== null}
-                onSelect={() => openReel(idx)}
-              />
-            ))}
-          </div>
-        </Reveal>
+      {/* Horizontal snap-scroll carousel on mobile/tablet, balanced 3-column grid on desktop */}
+      <div className="flex lg:grid lg:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2 -mx-5 px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0">
+        {REELS_DATA.map((reel, idx) => (
+          <ReelCard
+            key={reel.id}
+            reel={reel}
+            index={idx}
+            lang={lang}
+            watchLabel={t.watchLabel}
+            pausePreview={activeIndex !== null}
+            onSelect={() => openReel(idx)}
+          />
+        ))}
       </div>
 
       {/* Fullscreen Vertical 9:16 Video Lightbox Modal */}
@@ -528,6 +518,6 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({
           </button>
         </div>
       )}
-    </section>
+    </div>
   );
 };

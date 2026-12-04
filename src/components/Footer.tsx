@@ -48,11 +48,6 @@ export const Footer: React.FC<FooterProps> = ({ lang, t, nav, weather }) => {
             </p>
             <ul className="flex flex-wrap gap-x-5 gap-y-2 lg:block lg:space-y-3 text-xs sm:text-sm text-[#F7F4EC]/80">
               <li>
-                <a href="#reels" className="hover:text-[#C6A65F] transition-colors">
-                  {nav.reels}
-                </a>
-              </li>
-              <li>
                 <a href="#gallery" className="hover:text-[#C6A65F] transition-colors">
                   {nav.gallery}
                 </a>
@@ -65,6 +60,11 @@ export const Footer: React.FC<FooterProps> = ({ lang, t, nav, weather }) => {
               <li>
                 <a href="#seasons" className="hover:text-[#C6A65F] transition-colors">
                   {nav.experience}
+                </a>
+              </li>
+              <li>
+                <a href="#testimonials" className="hover:text-[#C6A65F] transition-colors">
+                  {nav.testimonials}
                 </a>
               </li>
               <li>

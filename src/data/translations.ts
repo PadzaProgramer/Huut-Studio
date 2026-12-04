@@ -2,10 +2,10 @@ import { Language, GalleryCategory } from './media';
 
 export interface Translations {
   nav: {
-    reels: string;
     gallery: string;
     homes: string;
     experience: string;
+    testimonials: string;
     location: string;
     book: string;
     openMenu: string;
@@ -20,6 +20,8 @@ export interface Translations {
     primaryCta: string;
     secondaryCta: string;
     scrollLabel: string;
+    prevVideo: string;
+    nextVideo: string;
   };
   reels: {
     eyebrow: string;
@@ -41,6 +43,10 @@ export interface Translations {
     eyebrow: string;
     title: string;
     subtitle: string;
+    tabs: {
+      photos: string;
+      videos: string;
+    };
     filters: Record<GalleryCategory, string>;
     openPhoto: string;
     prevPhoto: string;
@@ -158,10 +164,10 @@ export interface Translations {
 export const TRANSLATIONS: Record<Language, Translations> = {
   sr: {
     nav: {
-      reels: 'Video priče',
       gallery: 'Galerija',
       homes: 'Smeštaj',
       experience: 'Doživljaj',
+      testimonials: 'Utisci',
       location: 'Lokacija',
       book: 'Rezerviši',
       openMenu: 'Otvori meni',
@@ -175,8 +181,10 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       subheadline:
         'Na 6 minuta od centra Zlatibora, a sasvim drugačiji ritam — moderne planinske kuće sa panoramskim pogledom i potpunim mirom.',
       primaryCta: 'Proveri dostupnost',
-      secondaryCta: 'Pogledaj Reels',
+      secondaryCta: 'Kadrovi iz dana',
       scrollLabel: 'Istraži',
+      prevVideo: 'Prethodni pozadinski video',
+      nextVideo: 'Sledeći pozadinski video',
     },
     reels: {
       eyebrow: '@huut_zlatibor · Video priče',
@@ -196,10 +204,14 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       swipeHint: 'Prevuci za više videa',
     },
     gallery: {
-      eyebrow: 'Vizuelna priča',
+      eyebrow: 'Galerija',
       title: 'Svetlost, drvo i tišina',
       subtitle:
-        'Prave fotografije Huut kućica u Gajevima — arhitektura, prirodni materijali enterijera, privatne terase i planinski sutoni.',
+        'Istražite Huut kućice kroz fotografije arhitekture i enterijera ili autentične video kadrove iz našeg dana na Zlatiboru.',
+      tabs: {
+        photos: 'Slike',
+        videos: 'Video',
+      },
       filters: {
         all: 'Sve',
         exterior: 'Eksterijer & Priroda',
@@ -385,10 +397,10 @@ export const TRANSLATIONS: Record<Language, Translations> = {
   },
   en: {
     nav: {
-      reels: 'Video Stories',
       gallery: 'Gallery',
       homes: 'The Homes',
       experience: 'Seasons',
+      testimonials: 'Reviews',
       location: 'Location',
       book: 'Reserve',
       openMenu: 'Open menu',
@@ -402,8 +414,10 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       subheadline:
         'Six minutes from Zlatibor center, yet a completely different rhythm — modern mountain homes with panoramic views and unhurried quiet.',
       primaryCta: 'Check Availability',
-      secondaryCta: 'Watch Reels',
+      secondaryCta: 'Daily Videos',
       scrollLabel: 'Explore',
+      prevVideo: 'Previous background video',
+      nextVideo: 'Next background video',
     },
     reels: {
       eyebrow: '@huut_zlatibor · Video Stories',
@@ -423,10 +437,14 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       swipeHint: 'Swipe for more reels',
     },
     gallery: {
-      eyebrow: 'Visual Story',
+      eyebrow: 'Gallery',
       title: 'Light, timber, and quiet',
       subtitle:
-        'Authentic photography of Huut Vacation Homes in Gajevi — architectural exteriors, natural timber interiors, private terraces, and twilight mood.',
+        'Explore Huut homes through authentic architectural photography or short video moments from our daily rhythm on Zlatibor.',
+      tabs: {
+        photos: 'Photos',
+        videos: 'Videos',
+      },
       filters: {
         all: 'All',
         exterior: 'Exterior & Nature',

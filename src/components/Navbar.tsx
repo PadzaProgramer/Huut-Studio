@@ -71,10 +71,10 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onLanguageChange, t }) => 
   }, [mobileOpen]);
 
   const navItems = [
-    { href: '#reels', label: t.reels },
     { href: '#gallery', label: t.gallery },
     { href: '#homes', label: t.homes },
     { href: '#seasons', label: t.experience },
+    { href: '#testimonials', label: t.testimonials },
     { href: '#location', label: t.location },
   ];
 

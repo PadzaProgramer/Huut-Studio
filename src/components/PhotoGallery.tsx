@@ -1,18 +1,34 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
-import { GALLERY_PHOTOS, GalleryCategory, Language } from '../data/media';
+import { ChevronLeft, ChevronRight, Film, Images, Maximize2, X } from 'lucide-react';
+import { GALLERY_PHOTOS, GalleryCategory, Language, REELS_DATA } from '../data/media';
 import { Translations } from '../data/translations';
+import { ReelsShowcase } from './ReelsShowcase';
 import { Reveal } from './Reveal';
+
+export type GalleryMediaTab = 'photos' | 'videos';
 
 interface PhotoGalleryProps {
   lang: Language;
   t: Translations['gallery'];
+  reelsT: Translations['reels'];
+  activeTab: GalleryMediaTab;
+  onTabChange: (tab: GalleryMediaTab) => void;
+  activeReelIndex: number | null;
+  onActiveReelIndexChange: (index: number | null) => void;
 }
 
 const FILTER_KEYS: GalleryCategory[] = ['all', 'exterior', 'interior', 'details', 'night'];
 const MOBILE_PREVIEW_COUNT = 6;
 
-export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ lang, t }) => {
+export const PhotoGallery: React.FC<PhotoGalleryProps> = ({
+  lang,
+  t,
+  reelsT,
+  activeTab,
+  onTabChange,
+  activeReelIndex,
+  onActiveReelIndexChange,
+}) => {
   const [selectedCategory, setSelectedCategory] = useState<GalleryCategory>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [showAllMobile, setShowAllMobile] = useState(false);
@@ -153,9 +169,9 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ lang, t }) => {
   return (
     <section id="gallery" className="bg-[#F7F4EC] text-[#182B21] py-12 sm:py-20 lg:py-28">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        {/* Section Header + Category Filter Tabs */}
+        {/* Section Header + Top-Level Photos / Videos Division */}
         <Reveal>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 lg:gap-8 mb-6 sm:mb-10 lg:mb-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 lg:gap-8 mb-6 sm:mb-8">
             <div className="max-w-2xl">
               <p className="text-xs tracking-[0.22em] uppercase text-[#2B533F] font-semibold mb-2 sm:mb-3">
                 {t.eyebrow}
@@ -171,112 +187,184 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ lang, t }) => {
               </p>
             </div>
 
-            {/* Interactive Category Filter Controls (single horizontal row on mobile) */}
+            {/* Primary Gallery Media Switcher: Slike vs Video */}
             <div
               role="tablist"
               aria-label={t.eyebrow}
-              className="flex flex-nowrap sm:flex-wrap items-center gap-1 sm:gap-1.5 p-1 bg-[#ECE7D9]/90 rounded-md border border-[#2B533F]/14 max-w-full overflow-x-auto no-scrollbar self-start lg:self-end"
+              className="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 bg-[#ECE7D9] rounded-md border border-[#2B533F]/18 w-full sm:w-auto self-start lg:self-end"
             >
-              {FILTER_KEYS.map((key) => {
-                const isActive = selectedCategory === key;
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'photos'}
+                onClick={() => onTabChange('photos')}
+                className={`inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 min-h-[42px] text-xs sm:text-sm font-medium rounded-sm transition-colors duration-200 whitespace-nowrap cursor-pointer ${
+                  activeTab === 'photos'
+                    ? 'bg-[#2B533F] text-[#F7F4EC] shadow-xs'
+                    : 'text-[#4D6357] hover:text-[#182B21]'
+                }`}
+              >
+                <Images
+                  className={`w-4 h-4 shrink-0 ${
+                    activeTab === 'photos' ? 'text-[#C6A65F]' : 'text-[#8C6F30]'
+                  }`}
+                  strokeWidth={1.7}
+                />
+                <span>{t.tabs.photos}</span>
+                <span
+                  className={`text-[11px] tabular-nums ${
+                    activeTab === 'photos' ? 'text-[#F7F4EC]/75' : 'text-[#4D6357]/70'
+                  }`}
+                >
+                  ({GALLERY_PHOTOS.length})
+                </span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'videos'}
+                onClick={() => onTabChange('videos')}
+                className={`inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 min-h-[42px] text-xs sm:text-sm font-medium rounded-sm transition-colors duration-200 whitespace-nowrap cursor-pointer ${
+                  activeTab === 'videos'
+                    ? 'bg-[#2B533F] text-[#F7F4EC] shadow-xs'
+                    : 'text-[#4D6357] hover:text-[#182B21]'
+                }`}
+              >
+                <Film
+                  className={`w-4 h-4 shrink-0 ${
+                    activeTab === 'videos' ? 'text-[#C6A65F]' : 'text-[#8C6F30]'
+                  }`}
+                  strokeWidth={1.7}
+                />
+                <span>{t.tabs.videos}</span>
+                <span
+                  className={`text-[11px] tabular-nums ${
+                    activeTab === 'videos' ? 'text-[#F7F4EC]/75' : 'text-[#4D6357]/70'
+                  }`}
+                >
+                  ({REELS_DATA.length})
+                </span>
+              </button>
+            </div>
+          </div>
+        </Reveal>
+
+        {activeTab === 'photos' ? (
+          <>
+            {/* Photo Category Sub-Filter Tabs (single horizontal row on mobile) */}
+            <div className="mb-5 sm:mb-7">
+              <div
+                role="tablist"
+                aria-label={t.tabs.photos}
+                className="inline-flex flex-nowrap sm:flex-wrap items-center gap-1 sm:gap-1.5 p-1 bg-[#ECE7D9]/80 rounded-md border border-[#2B533F]/14 max-w-full overflow-x-auto no-scrollbar"
+              >
+                {FILTER_KEYS.map((key) => {
+                  const isActive = selectedCategory === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => {
+                        setSelectedCategory(key);
+                        setLightboxIndex(null);
+                        setShowAllMobile(false);
+                      }}
+                      className={`px-3 sm:px-3.5 py-1.5 sm:py-2 min-h-[36px] text-xs sm:text-[13px] font-medium rounded-sm transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                        isActive
+                          ? 'bg-[#2B533F] text-[#F7F4EC]'
+                          : 'text-[#4D6357] hover:text-[#182B21]'
+                      }`}
+                    >
+                      {t.filters[key]}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Compact 2-col preview grid on mobile; full asymmetric 4-col editorial bento on md+ */}
+            <div
+              className={
+                selectedCategory === 'all'
+                  ? 'grid grid-cols-2 md:grid-cols-4 md:auto-rows-[205px] lg:auto-rows-[235px] gap-2.5 sm:gap-4'
+                  : 'grid grid-cols-2 md:grid-cols-2 gap-2.5 sm:gap-4'
+              }
+            >
+              {visiblePhotos.map((photo, index) => {
+                const hiddenOnMobile = !showAllMobile && index >= MOBILE_PREVIEW_COUNT;
                 return (
                   <button
-                    key={key}
+                    key={photo.id}
                     type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => {
-                      setSelectedCategory(key);
-                      setLightboxIndex(null);
-                      setShowAllMobile(false);
-                    }}
-                    className={`px-3 sm:px-3.5 py-2 min-h-[38px] text-xs sm:text-[13px] font-medium rounded-sm transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
-                      isActive
-                        ? 'bg-[#2B533F] text-[#F7F4EC]'
-                        : 'text-[#4D6357] hover:text-[#182B21]'
+                    onClick={() => setLightboxIndex(index)}
+                    aria-label={`${t.openPhoto}: ${photo.title[lang]}`}
+                    className={`${
+                      hiddenOnMobile ? 'hidden md:block' : 'block'
+                    } group w-full relative overflow-hidden rounded-md bg-[#ECE7D9] text-left cursor-pointer focus-visible:outline-[#C6A65F] ${
+                      selectedCategory === 'all'
+                        ? `aspect-[4/3] ${photo.gridClass} md:aspect-auto md:h-full`
+                        : 'aspect-[4/3]'
                     }`}
                   >
-                    {t.filters[key]}
+                    <img
+                      src={photo.src}
+                      alt={photo.title[lang]}
+                      referrerPolicy="no-referrer"
+                      style={{ objectPosition: photo.objectPosition ?? 'center center' }}
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+
+                    {/* Subtle Editorial Caption Overlay on Hover */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#162B20]/88 via-[#162B20]/18 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-3 sm:p-5">
+                      <div className="flex justify-end">
+                        <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#162B20]/65 backdrop-blur-sm border border-[#C6A65F]/35 text-[#F7F4EC] inline-flex items-center justify-center">
+                          <Maximize2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={1.6} />
+                        </span>
+                      </div>
+
+                      <div className="hidden sm:block">
+                        <p className="text-[11px] tracking-[0.18em] uppercase text-[#C6A65F] mb-1">
+                          {t.filters[photo.category]}
+                        </p>
+                        <h3 className="font-editorial text-2xl font-normal text-[#F7F4EC] leading-snug">
+                          {photo.title[lang]}
+                        </h3>
+                        <p className="mt-1 text-xs text-[#F7F4EC]/78 line-clamp-2 font-light">
+                          {photo.caption[lang]}
+                        </p>
+                      </div>
+                    </div>
                   </button>
                 );
               })}
             </div>
-          </div>
-        </Reveal>
 
-        {/* Compact 2-col preview grid on mobile; full asymmetric 4-col editorial bento on md+ */}
-        <Reveal delayMs={120}>
-          <div
-            className={
-              selectedCategory === 'all'
-                ? 'grid grid-cols-2 md:grid-cols-4 md:auto-rows-[205px] lg:auto-rows-[235px] gap-2.5 sm:gap-4'
-                : 'grid grid-cols-2 md:grid-cols-2 gap-2.5 sm:gap-4'
-            }
-          >
-            {visiblePhotos.map((photo, index) => {
-              const hiddenOnMobile = !showAllMobile && index >= MOBILE_PREVIEW_COUNT;
-              return (
+            {/* Mobile Expand / Collapse Button */}
+            {hasMoreOnMobile && (
+              <div className="mt-4 md:hidden">
                 <button
-                  key={photo.id}
                   type="button"
-                  onClick={() => setLightboxIndex(index)}
-                  aria-label={`${t.openPhoto}: ${photo.title[lang]}`}
-                  className={`${
-                    hiddenOnMobile ? 'hidden md:block' : 'block'
-                  } group w-full relative overflow-hidden rounded-md bg-[#ECE7D9] text-left cursor-pointer focus-visible:outline-[#C6A65F] ${
-                    selectedCategory === 'all'
-                      ? `aspect-[4/3] ${photo.gridClass} md:aspect-auto md:h-full`
-                      : 'aspect-[4/3]'
-                  }`}
+                  onClick={() => setShowAllMobile((prev) => !prev)}
+                  className="w-full py-3 min-h-[44px] border border-[#2B533F]/25 hover:border-[#2B533F] bg-[#ECE7D9]/65 hover:bg-[#ECE7D9] text-[#182B21] text-xs font-medium tracking-wide rounded-sm transition-colors cursor-pointer tabular-nums"
                 >
-                  <img
-                    src={photo.src}
-                    alt={photo.title[lang]}
-                    referrerPolicy="no-referrer"
-                    style={{ objectPosition: photo.objectPosition ?? 'center center' }}
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-
-                  {/* Subtle Editorial Caption Overlay on Hover */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#162B20]/88 via-[#162B20]/18 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-3 sm:p-5">
-                    <div className="flex justify-end">
-                      <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#162B20]/65 backdrop-blur-sm border border-[#C6A65F]/35 text-[#F7F4EC] inline-flex items-center justify-center">
-                        <Maximize2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={1.6} />
-                      </span>
-                    </div>
-
-                    <div className="hidden sm:block">
-                      <p className="text-[11px] tracking-[0.18em] uppercase text-[#C6A65F] mb-1">
-                        {t.filters[photo.category]}
-                      </p>
-                      <h3 className="font-editorial text-2xl font-normal text-[#F7F4EC] leading-snug">
-                        {photo.title[lang]}
-                      </h3>
-                      <p className="mt-1 text-xs text-[#F7F4EC]/78 line-clamp-2 font-light">
-                        {photo.caption[lang]}
-                      </p>
-                    </div>
-                  </div>
+                  {showAllMobile
+                    ? t.showFewerPhotos
+                    : `${t.showAllPhotos} (${visiblePhotos.length})`}
                 </button>
-              );
-            })}
-          </div>
-
-          {/* Mobile Expand / Collapse Button */}
-          {hasMoreOnMobile && (
-            <div className="mt-4 md:hidden">
-              <button
-                type="button"
-                onClick={() => setShowAllMobile((prev) => !prev)}
-                className="w-full py-3 min-h-[44px] border border-[#2B533F]/25 hover:border-[#2B533F] bg-[#ECE7D9]/65 hover:bg-[#ECE7D9] text-[#182B21] text-xs font-medium tracking-wide rounded-sm transition-colors cursor-pointer tabular-nums"
-              >
-                {showAllMobile
-                  ? t.showFewerPhotos
-                  : `${t.showAllPhotos} (${visiblePhotos.length})`}
-              </button>
-            </div>
-          )}
-        </Reveal>
+              </div>
+            )}
+          </>
+        ) : (
+          <ReelsShowcase
+            lang={lang}
+            t={reelsT}
+            activeIndex={activeReelIndex}
+            onActiveIndexChange={onActiveReelIndexChange}
+          />
+        )}
       </div>
 
       {/* Fullscreen Editorial Photo Lightbox (swipe enabled only while opened) */}

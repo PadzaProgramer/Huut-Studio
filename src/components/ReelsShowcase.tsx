@@ -88,30 +88,31 @@ const ReelCard: React.FC<ReelCardProps> = ({
     >
       {/* Unified media viewport wrapper so scale never creates seams between layers */}
       <div className="absolute inset-0 overflow-hidden transition-transform duration-700 ease-out group-hover:scale-[1.03]">
-        {/* Poster shown strictly until the MP4 renders its first clean frame */}
-        {(!videoReady || videoErrored) && (
+        {videoErrored ? (
           <img
             src={reel.posterUrl}
             alt={reel.title[lang]}
+            width={720}
+            height={1280}
+            loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             style={{ objectPosition: reel.objectPosition ?? 'center center' }}
             className="absolute inset-0 w-full h-full object-cover"
           />
-        )}
-
-        {/* Authentic @huut_zlatibor vertical 9:16 MP4 preview (slight scale-104 crops baked letterbox edges) */}
-        {!videoErrored && (
+        ) : (
           <video
             ref={videoRef}
             src={reel.videoUrl}
+            poster={reel.posterUrl}
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="none"
             onLoadedData={() => setVideoReady(true)}
             onError={() => setVideoErrored(true)}
-            className={`absolute inset-0 w-full h-full object-cover scale-[1.04] transition-opacity duration-300 ${
-              videoReady ? 'opacity-100' : 'opacity-0'
+            className={`absolute inset-0 w-full h-full object-cover scale-[1.04] ${
+              videoReady ? 'opacity-100' : 'opacity-100'
             }`}
           />
         )}
@@ -325,7 +326,7 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({
       {/* Fullscreen Vertical 9:16 Video Lightbox Modal */}
       {activeReel && activeIndex !== null && (
         <div
-          className="fixed inset-0 z-50 bg-[#0D1B14]/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-[60] bg-[#0D1B14]/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={activeReel.title[lang]}
@@ -359,33 +360,34 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({
             onClick={(e) => e.stopPropagation()}
             className="relative h-[min(84svh,760px)] aspect-[9/16] max-w-[calc(100vw-2rem)] rounded-lg overflow-hidden bg-black border border-white/15 shadow-2xl isolate"
           >
-            {/* Poster shown strictly until the video frame is ready or if playback errors */}
-            {(!videoLoaded || videoErrored) && (
+            {videoErrored ? (
               <img
                 src={activeReel.posterUrl}
                 alt={activeReel.title[lang]}
+                width={720}
+                height={1280}
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 style={{ objectPosition: activeReel.objectPosition ?? 'center center' }}
                 className="absolute inset-0 w-full h-full object-cover"
               />
-            )}
-
-            {/* Authentic Vertical MP4 Stream — 100% opaque, zero double-exposure */}
-            {!videoErrored && (
+            ) : (
               <video
                 key={activeReel.id}
                 ref={modalVideoRef}
                 src={activeReel.videoUrl}
+                poster={activeReel.posterUrl}
                 autoPlay
                 muted={isMuted}
                 loop
                 playsInline
-                preload="auto"
+                preload="none"
                 onLoadedData={() => setVideoLoaded(true)}
                 onTimeUpdate={handleTimeUpdate}
                 onError={() => setVideoErrored(true)}
-                className={`absolute inset-0 w-full h-full object-cover scale-[1.04] transition-opacity duration-200 ${
-                  videoLoaded ? 'opacity-100' : 'opacity-0'
+                className={`absolute inset-0 w-full h-full object-cover scale-[1.04] ${
+                  videoLoaded ? 'opacity-100' : 'opacity-100'
                 }`}
               />
             )}

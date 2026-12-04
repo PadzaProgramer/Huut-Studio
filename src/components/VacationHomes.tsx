@@ -86,6 +86,10 @@ export const VacationHomes: React.FC<VacationHomesProps> = ({ lang, t }) => {
                   key={slide.id}
                   src={slide.src}
                   alt={slide.label[lang]}
+                  width={1200}
+                  height={900}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-out ${
                     idx === slideIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'

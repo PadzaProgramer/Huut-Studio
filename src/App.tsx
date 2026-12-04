@@ -9,6 +9,7 @@ import { Footer } from './components/Footer';
 import { FourSeasons } from './components/FourSeasons';
 import { GuestTestimonials } from './components/GuestTestimonials';
 import { Hero } from './components/Hero';
+import { MobileStickyBar } from './components/MobileStickyBar';
 import { Navbar } from './components/Navbar';
 import { GalleryMediaTab, PhotoGallery } from './components/PhotoGallery';
 import { VacationHomes } from './components/VacationHomes';
@@ -61,6 +62,7 @@ export default function App() {
       </main>
 
       <Footer lang={lang} t={t.footer} nav={t.nav} weather={weather} />
+      <MobileStickyBar t={t.stickyBar} />
     </div>
   );
 }

@@ -27,6 +27,10 @@ export const HuutLogo: React.FC<HuutLogoProps> = ({
       <img
         src={OFFICIAL_LOGO_SRC}
         alt="HUUT Zlatibor"
+        width={96}
+        height={96}
+        loading={variant === 'full' ? 'lazy' : 'eager'}
+        decoding="async"
         className="w-full h-full object-cover object-center scale-[1.105] select-none pointer-events-none"
       />
     </span>

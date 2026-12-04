@@ -26,6 +26,10 @@ export const FourSeasons: React.FC<FourSeasonsProps> = ({ lang, t }) => {
               key={season.key}
               src={season.imageUrl}
               alt={`${season.label[lang]} — ${season.headline[lang]}`}
+              width={1600}
+              height={1067}
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               style={{ objectPosition: season.objectPosition ?? 'center center' }}
               className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-out ${

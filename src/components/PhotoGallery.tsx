@@ -312,6 +312,10 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({
                     <img
                       src={photo.src}
                       alt={photo.title[lang]}
+                      width={1200}
+                      height={900}
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       style={{ objectPosition: photo.objectPosition ?? 'center center' }}
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -370,7 +374,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({
       {/* Fullscreen Editorial Photo Lightbox (swipe enabled only while opened) */}
       {activePhoto && lightboxIndex !== null && (
         <div
-          className="fixed inset-0 z-50 bg-[#0D1B14]/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-8 touch-pan-y select-none"
+          className="fixed inset-0 z-[60] bg-[#0D1B14]/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-8 touch-pan-y select-none"
           role="dialog"
           aria-modal="true"
           aria-label={activePhoto.title[lang]}
@@ -434,6 +438,10 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({
               <img
                 src={activePhoto.src}
                 alt={activePhoto.title[lang]}
+                width={1600}
+                height={1200}
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 draggable={false}
                 className="max-w-full max-h-[72svh] object-contain rounded-sm shadow-2xl pointer-events-none"

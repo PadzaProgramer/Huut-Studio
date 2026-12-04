@@ -62,46 +62,29 @@ interface HeroWeatherInlineProps {
 }
 
 /**
- * Quiet, unboxed live weather readout integrated directly into the Hero metadata line.
+ * Minimalist, boxless live weather indicator (clean white icon + temperature)
+ * placed in the top-right corner of the Hero section.
  */
 export const HeroWeatherInline: React.FC<HeroWeatherInlineProps> = ({ lang, weather }) => {
-  if (weather.error || (!weather.data && !weather.loading)) {
+  if (weather.error || !weather.data) {
     return null;
   }
 
-  if (weather.loading && !weather.data) {
-    return (
-      <>
-        <span aria-hidden="true" className="text-[#F7F4EC]/40">
-          ·
-        </span>
-        <span className="text-[#F7F4EC]/55 tabular-nums">
-          {lang === 'sr' ? 'Vreme…' : 'Weather…'}
-        </span>
-      </>
-    );
-  }
-
   const data = weather.data;
-  if (!data) return null;
 
   return (
-    <>
-      <span aria-hidden="true" className="text-[#F7F4EC]/40">
-        ·
-      </span>
-      <a
-        href="#location"
-        title={lang === 'sr' ? 'Pogledaj prognozu za Zlatibor' : 'View Zlatibor forecast'}
-        className="inline-flex items-center gap-1.5 text-[#F7F4EC]/90 hover:text-[#C6A65F] transition-colors duration-200 tabular-nums"
-      >
-        <WeatherGlyph kind={data.icon} className="w-3.5 h-3.5 text-[#C6A65F]" />
-        <span>{data.temperature}°C</span>
-        <span className="hidden sm:inline normal-case tracking-normal text-[#F7F4EC]/75 font-light">
-          {data.label[lang]}
-        </span>
-      </a>
-    </>
+    <a
+      href="#location"
+      title={
+        lang === 'sr'
+          ? `${data.label.sr} — Pogledaj prognozu za Zlatibor`
+          : `${data.label.en} — View Zlatibor forecast`
+      }
+      className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-normal tracking-wide text-white/90 hover:text-white transition-colors duration-200 tabular-nums [text-shadow:0_1px_8px_rgba(0,0,0,0.65)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.55)]"
+    >
+      <WeatherGlyph kind={data.icon} className="w-4 h-4 text-white/90 shrink-0" />
+      <span>{data.temperature}°C</span>
+    </a>
   );
 };
 

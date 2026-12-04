@@ -16,6 +16,24 @@ export const BRAND_LINKS = {
   googleMapsUrl: 'https://maps.app.goo.gl/zZ317d2ebybZ8Hjx5',
   instagramReelsUrl: 'https://www.instagram.com/huut_zlatibor/reels/?hl=en',
   instagramHandle: '@huut_zlatibor',
+  // TODO: Proveri i po potrebi izmeni WhatsApp broj (format bez + i razmaka)
+  whatsappNumber: '381649467016',
+  // TODO: Upiši tačan broj telefona za prikaz i direktan poziv
+  phoneDisplay: '+381 64 946 7016',
+  phoneHref: 'tel:+381649467016',
+  // TODO: Privremena e-mail adresa za prijem upita — zameniti adresom vlasnika po dogovoru
+  email: 'malonefrankie@gmail.com',
+  bookingComUrl:
+    'https://www.booking.com/hotel/rs/huut.en-gb.html?aid=311984&label=huut-fGJjejj3rYTTdtzu0PEk0gS675418771149%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-2405972234569%3Alp1028595%3Ali%3Adec%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YXdX6HrtnYy-Ml68sH-ljtU&sid=17b6f51dbb513ca877c535fbdf4705d5&dest_id=362444&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1796379717&srpvid=3b05a0f361689ed72239179017f99de7&type=total&ucfs=1&',
+  // TODO: Upiši stvarnu početnu cenu noćenja u evrima za mobilnu donju traku
+  startingPriceEur: 95,
+  // TODO: Upiši stvarne cene po sezonama u evrima po noćenju
+  seasonalPricing: {
+    offSeason: '95€',
+    midSeason: '115€',
+    peakSeason: '140€',
+    holidays: '170€',
+  },
 } as const;
 
 /**

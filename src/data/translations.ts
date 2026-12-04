@@ -110,6 +110,12 @@ export interface Translations {
     eyebrow: string;
     title: string;
     subtitle: string;
+    whyDirectTitle: string;
+    whyDirectItems: Array<{
+      id: 'price' | 'flex' | 'host';
+      title: string;
+      desc: string;
+    }>;
     checkIn: string;
     checkOut: string;
     guests: string;
@@ -121,11 +127,13 @@ export interface Translations {
     contactPlaceholder: string;
     note: string;
     notePlaceholder: string;
-    submit: string;
+    submitWhatsapp: string;
+    submitEmail: string;
     directTitle: string;
     directBody: string;
     instagramBtn: string;
     mapsBtn: string;
+    bookingComBtn: string;
     stayDetailsTitle: string;
     checkInOutTime: string;
     privateLocation: string;
@@ -137,16 +145,32 @@ export interface Translations {
       nameRequired: string;
       contactInvalid: string;
     };
-    confirmation: {
+    sentState: {
       eyebrow: string;
       title: string;
       message: string;
-      referenceLabel: string;
       datesLabel: string;
       nightsLabel: string;
       guestsLabel: string;
+      openWhatsappAgain: string;
+      sendEmailFallback: string;
       newInquiry: string;
     };
+    rulesTitle: string;
+    rulesSubtitle: string;
+    rulesItems: Array<{
+      id: 'pricing' | 'minStay' | 'checkInOut' | 'cancellation';
+      title: string;
+      summary: string;
+      details: string;
+    }>;
+  };
+  stickyBar: {
+    pricePrefix: string;
+    priceUnit: string;
+    whatsappBtn: string;
+    callBtn: string;
+    whatsappPrefill: string;
   };
   footer: {
     tagline: string;
@@ -156,6 +180,7 @@ export interface Translations {
     locationCardDesc: string;
     openMapsBtn: string;
     instagramBtn: string;
+    bookingComLink: string;
     navTitle: string;
     copyright: string;
   };
@@ -338,49 +363,109 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       ],
     },
     booking: {
-      eyebrow: 'Lični upit za rezervaciju',
-      title: 'Rezervišite svoj mir na Zlatiboru',
+      eyebrow: 'Direktan upit za rezervaciju',
+      title: 'Rezervišite direktno kod domaćina',
       subtitle:
-        'Pošaljite željene datume bez komplikovanih koraka — odgovaramo direktno i brzo sa potvrdom dostupnosti.',
+        'Izaberite datume i pošaljite upit direktno na WhatsApp ili mejl — bez posrednika i bez provizija.',
+      whyDirectTitle: 'Zašto rezervisati direktno',
+      whyDirectItems: [
+        {
+          id: 'price',
+          title: '10–15% niža cena',
+          desc: 'Bez provizije posredničkih platformi kada rezervišete direktno kod nas.',
+        },
+        {
+          id: 'flex',
+          title: 'Fleksibilniji check-in i check-out',
+          desc: 'Raniji dolazak ili kasniji odlazak kad god raspored to dozvoljava, po dogovoru.',
+        },
+        {
+          id: 'host',
+          title: 'Direktan kontakt sa domaćinom',
+          desc: 'Brz odgovor na sva pitanja o kući, putu do Gajeva i dolasku sa ljubimcima.',
+        },
+      ],
       checkIn: 'Datum dolaska',
       checkOut: 'Datum odlaska',
       guests: 'Broj gostiju',
       guestSingular: 'gost',
-      guestPlural: 'gosta',
+      guestPlural: 'gostiju',
       fullName: 'Ime i prezime',
       fullNamePlaceholder: 'Vaše ime i prezime',
       contact: 'Telefon ili e-mail',
       contactPlaceholder: '+381 60 ... ili ime@domen.com',
       note: 'Napomena (opciono)',
-      notePlaceholder: 'Dolazite sa ljubimcem, vreme dolaska ili dodatno pitanje...',
-      submit: 'Pošalji upit za dostupnost',
-      directTitle: 'Direktan kontakt',
+      notePlaceholder: 'Dolazite sa ljubimcem, okvirno vreme dolaska ili pitanje...',
+      submitWhatsapp: 'Pošalji upit na WhatsApp',
+      submitEmail: 'Pošalji mejlom',
+      directTitle: 'Direktan kontakt i recenzije',
       directBody:
-        'Više volite brzu poruku? Pišite nam direktno na Instagram profilu ili odmah otvorite tačnu lokaciju u Gajevima na mapi.',
+        'Pišite nam direktno na Instagramu, pogledajte tačnu lokaciju u Gajevima ili proverite ocene gostiju na Booking.com.',
       instagramBtn: 'Piši nam na Instagramu',
       mapsBtn: 'Otvori lokaciju',
+      bookingComBtn: 'Pogledaj nas na Booking.com · 9.9/10 (175 recenzija)',
       stayDetailsTitle: 'Informacije o boravku',
-      checkInOutTime: 'Prijava od 14:00 · Odjava do 11:00',
+      checkInOutTime: 'Prijava od 15:00 · Odjava do 11:00',
       privateLocation: 'Gajevi bb, Zlatibor · 6 min od centra',
       petPolicy: 'Kućni ljubimci dobrodošli bez doplate · Besplatan parking',
-      responseTime: 'Direktan odgovor domaćina (ocena osoblja 10.0)',
+      responseTime: 'Odgovor domaćina u roku do 2 sata (ocena osoblja 10.0)',
       errors: {
         datesRequired: 'Molimo izaberite datume dolaska i odlaska.',
         invalidDateOrder: 'Datum odlaska mora biti nakon datuma dolaska.',
         nameRequired: 'Molimo unesite vaše ime i prezime.',
         contactInvalid: 'Unesite ispravan broj telefona ili e-mail adresu.',
       },
-      confirmation: {
-        eyebrow: 'Upit uspešno poslat',
-        title: 'Hvala — uskoro vam se javljamo',
+      sentState: {
+        eyebrow: 'Upit je prosleđen domaćinu',
+        title: 'Hvala — upit je spreman za odgovor domaćina',
         message:
-          'Vaš upit za boravak u Huut Vacation Homes Zlatibor je zabeležen. Kontaktiraćemo vas direktno sa potvrdom raspoloživosti i detaljima dolaska.',
-        referenceLabel: 'Referenca',
+          'Vaš upit je prosleđen direktno domaćinu. Rezervacija postaje važeća tek nakon povratnog odgovora domaćina sa informacijom o raspoloživosti (obično u roku do 2 sata).',
         datesLabel: 'Termin',
         nightsLabel: 'Noćenja',
         guestsLabel: 'Gosti',
-        newInquiry: 'Pošalji novi upit',
+        openWhatsappAgain: 'Otvori poruku na WhatsApp-u',
+        sendEmailFallback: 'Pošalji mejlom',
+        newInquiry: 'Izmeni ili pošalji novi upit',
       },
+      rulesTitle: 'Cene i pravila boravka',
+      rulesSubtitle: 'Osnovni uslovi za direktnu rezervaciju Huut kućica u Gajevima.',
+      rulesItems: [
+        {
+          id: 'pricing',
+          title: 'Cene po sezoni',
+          summary: 'od {offSeason} / noć',
+          details:
+            'Van sezone (proleće i jesen): od {offSeason} po noćenju · Predsezona i postsezona: od {midSeason} · Letnja i zimska sezona: od {peakSeason} · Nova godina i državni praznici: od {holidays}. Direktna rezervacija je 10–15% povoljnija nego preko posredničkih sajtova.',
+        },
+        {
+          id: 'minStay',
+          title: 'Minimalan broj noćenja',
+          summary: '2 noćenja (praznici 3+)',
+          details:
+            'Standardan minimalan boravak je 2 noćenja. Tokom zimskog raspusta, leta i praznika minimalan boravak je 3 ili 4 noćenja. Za kraće termine van špica slobodno pošaljite upit.',
+        },
+        {
+          id: 'checkInOut',
+          title: 'Check-in 15:00 / Check-out 11:00',
+          summary: 'Fleksibilno po dogovoru',
+          details:
+            'Prijava je od 15:00, a odjava do 11:00. Kada god pre ili posle vašeg termina nema narednih gostiju, rado izlazimo u susret za raniji dolazak ili kasniji odlazak bez doplate.',
+        },
+        {
+          id: 'cancellation',
+          title: 'Politika otkazivanja',
+          summary: 'Besplatno do 7 dana unapred',
+          details:
+            'Besplatno otkazivanje ili promena termina mogući su do 7 dana pre datuma dolaska. Za praznične termine i kasnija otkazivanja uslove dogovaramo jasno pre finalne saglasnosti.',
+        },
+      ],
+    },
+    stickyBar: {
+      pricePrefix: 'od',
+      priceUnit: '/ noć',
+      whatsappBtn: 'WhatsApp',
+      callBtn: 'Pozovi',
+      whatsappPrefill: 'Zdravo, interesuje me raspoloživost za Huut Zlatibor.',
     },
     footer: {
       tagline: 'Moderne planinske kuće na 6 minuta od centra Zlatibora — u miru otvorenih proplanaka i borova.',
@@ -391,6 +476,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         'Izdvojene od gradske gužve, na svega 6 minuta vožnje od centra Zlatibora, skijališta i planinskih staza.',
       openMapsBtn: 'Otvori u Google Maps',
       instagramBtn: 'Instagram Reels · @huut_zlatibor',
+      bookingComLink: 'Booking.com · 9.9/10 (175 recenzija)',
       navTitle: 'Navigacija',
       copyright: '© 2026 Huut Vacation Homes Zlatibor. Sva prava zadržana.',
     },
@@ -572,9 +658,27 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     booking: {
       eyebrow: 'Direct Reservation Inquiry',
-      title: 'Reserve your Zlatibor sanctuary',
+      title: 'Book directly with the hosts',
       subtitle:
-        'Share your preferred dates without friction — we respond personally with real-time availability and arrival details.',
+        'Choose your dates and send your inquiry directly via WhatsApp or email — no intermediaries and no platform commissions.',
+      whyDirectTitle: 'Why book directly',
+      whyDirectItems: [
+        {
+          id: 'price',
+          title: '10–15% lower rates',
+          desc: 'Skip third-party booking commissions when reserving directly with us.',
+        },
+        {
+          id: 'flex',
+          title: 'Flexible check-in & check-out',
+          desc: 'Earlier arrival or later departure arranged directly whenever schedule allows.',
+        },
+        {
+          id: 'host',
+          title: 'Direct contact with your host',
+          desc: 'Quick answers about the homes, driving directions to Gajevi, and bringing pets.',
+        },
+      ],
       checkIn: 'Check-in Date',
       checkOut: 'Check-out Date',
       guests: 'Guests',
@@ -586,34 +690,76 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       contactPlaceholder: '+381 60 ... or name@domain.com',
       note: 'Note (optional)',
       notePlaceholder: 'Bringing a pet, estimated arrival time, or any questions...',
-      submit: 'Request Availability',
-      directTitle: 'Direct Concierge',
+      submitWhatsapp: 'Send Inquiry on WhatsApp',
+      submitEmail: 'Send via Email',
+      directTitle: 'Direct Contact & Reviews',
       directBody:
-        'Prefer a quick message? Reach us directly on Instagram or open our exact location in Gajevi on Google Maps.',
+        'Message us on Instagram, open our exact location in Gajevi, or browse verified guest reviews on Booking.com.',
       instagramBtn: 'Message us on Instagram',
       mapsBtn: 'Open Location',
+      bookingComBtn: 'View us on Booking.com · 9.9/10 (175 reviews)',
       stayDetailsTitle: 'Stay Essentials',
-      checkInOutTime: 'Check-in from 14:00 · Check-out until 11:00',
+      checkInOutTime: 'Check-in from 15:00 · Check-out until 11:00',
       privateLocation: 'Gajevi bb, Zlatibor · 6 min from center',
       petPolicy: 'Pets welcome free of charge · Free private parking',
-      responseTime: 'Personal host response (rated 10.0 for hospitality)',
+      responseTime: 'Direct host reply within 2 hours (hospitality rated 10.0)',
       errors: {
         datesRequired: 'Please select both check-in and check-out dates.',
         invalidDateOrder: 'Check-out date must be after the check-in date.',
         nameRequired: 'Please enter your full name.',
         contactInvalid: 'Please enter a valid phone number or email address.',
       },
-      confirmation: {
-        eyebrow: 'Inquiry Received',
-        title: 'Thank you — we will be in touch shortly',
+      sentState: {
+        eyebrow: 'Inquiry Sent to Host',
+        title: 'Thank you — awaiting host reply',
         message:
-          'Your stay request for Huut Vacation Homes Zlatibor has been received. We will contact you directly to confirm availability and share arrival details.',
-        referenceLabel: 'Reference',
+          'Your inquiry has been directed straight to the host. Your booking is only finalized once the host replies to verify availability (typically within 2 hours).',
         datesLabel: 'Dates',
         nightsLabel: 'Nights',
         guestsLabel: 'Guests',
-        newInquiry: 'Send Another Inquiry',
+        openWhatsappAgain: 'Open Message in WhatsApp',
+        sendEmailFallback: 'Send via Email',
+        newInquiry: 'Edit or Send Another Inquiry',
       },
+      rulesTitle: 'Rates & House Rules',
+      rulesSubtitle: 'Clear terms for booking Huut homes in Gajevi directly.',
+      rulesItems: [
+        {
+          id: 'pricing',
+          title: 'Seasonal Rates',
+          summary: 'from {offSeason} / night',
+          details:
+            'Off-season (spring & autumn): from {offSeason} per night · Shoulder season: from {midSeason} · Summer & winter peak: from {peakSeason} · New Year & public holidays: from {holidays}. Direct bookings are 10–15% lower than intermediary platforms.',
+        },
+        {
+          id: 'minStay',
+          title: 'Minimum Stay',
+          summary: '2 nights (holidays 3+)',
+          details:
+            'Standard minimum stay is 2 nights. During winter break, peak summer, and public holidays the minimum stay is 3 to 4 nights. Shorter off-season stays may be arranged upon inquiry.',
+        },
+        {
+          id: 'checkInOut',
+          title: 'Check-in 15:00 / Check-out 11:00',
+          summary: 'Flexible by arrangement',
+          details:
+            'Standard check-in starts at 15:00 and check-out is until 11:00. Whenever no guests are arriving or departing the same day, we gladly offer flexible hours at no extra cost.',
+        },
+        {
+          id: 'cancellation',
+          title: 'Cancellation Policy',
+          summary: 'Free up to 7 days prior',
+          details:
+            'Free cancellation or date changes up to 7 days before arrival. Terms for holiday periods or late changes are agreed clearly with the host before finalizing.',
+        },
+      ],
+    },
+    stickyBar: {
+      pricePrefix: 'from',
+      priceUnit: '/ night',
+      whatsappBtn: 'WhatsApp',
+      callBtn: 'Call',
+      whatsappPrefill: 'Hi, I would like to inquire about availability at Huut Zlatibor.',
     },
     footer: {
       tagline: 'Design-forward mountain vacation homes 6 minutes from Zlatibor center — surrounded by open meadows and pines.',
@@ -624,6 +770,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         'Peacefully removed from town crowds, yet just 6 minutes from Zlatibor center, ski slopes, and trails.',
       openMapsBtn: 'Open in Google Maps',
       instagramBtn: 'Instagram Reels · @huut_zlatibor',
+      bookingComLink: 'Booking.com · 9.9/10 (175 reviews)',
       navTitle: 'Navigation',
       copyright: '© 2026 Huut Vacation Homes Zlatibor. All rights reserved.',
     },

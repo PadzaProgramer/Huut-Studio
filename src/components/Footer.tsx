@@ -16,7 +16,10 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ lang, t, nav, weather }) => {
   return (
-    <footer id="location" className="bg-[#162B20] text-[#F7F4EC] border-t border-[#C6A65F]/20">
+    <footer
+      id="location"
+      className="bg-[#162B20] text-[#F7F4EC] border-t border-[#C6A65F]/20 pb-[72px] lg:pb-0"
+    >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-20 lg:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
           {/* Brand Column */}
@@ -29,16 +32,29 @@ export const Footer: React.FC<FooterProps> = ({ lang, t, nav, weather }) => {
               {t.tagline}
             </p>
 
-            <a
-              href={BRAND_LINKS.instagramReelsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 text-xs sm:text-sm text-[#F7F4EC]/88 hover:text-[#C6A65F] transition-colors py-1"
-            >
-              <Instagram className="w-4 h-4 text-[#C6A65F]" strokeWidth={1.7} />
-              <span>{t.instagramBtn}</span>
-              <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
-            </a>
+            <div className="flex flex-col items-start gap-1.5">
+              <a
+                href={BRAND_LINKS.instagramReelsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 text-xs sm:text-sm text-[#F7F4EC]/88 hover:text-[#C6A65F] transition-colors py-1"
+              >
+                <Instagram className="w-4 h-4 text-[#C6A65F]" strokeWidth={1.7} />
+                <span>{t.instagramBtn}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+              </a>
+
+              <a
+                href={BRAND_LINKS.bookingComUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm text-[#F7F4EC]/82 hover:text-[#C6A65F] transition-colors py-1 tabular-nums"
+              >
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#C6A65F]" aria-hidden="true" />
+                <span>{t.bookingComLink}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+              </a>
+            </div>
           </Reveal>
 
           {/* Navigation Mirror (inline wrapped row on mobile/tablet, vertical list on lg) */}
@@ -82,6 +98,10 @@ export const Footer: React.FC<FooterProps> = ({ lang, t, nav, weather }) => {
                 <img
                   src={PHOTO_ASSETS.gardenPathway}
                   alt={t.locationCardTitle}
+                  width={800}
+                  height={533}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-center"
                 />
@@ -89,10 +109,15 @@ export const Footer: React.FC<FooterProps> = ({ lang, t, nav, weather }) => {
                   className="absolute inset-0 bg-gradient-to-t from-[#214030] via-[#214030]/40 to-transparent"
                   aria-hidden="true"
                 />
-                <div className="absolute top-3.5 left-4 sm:top-4 sm:left-5 flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-[#F7F4EC]/90">
+                <a
+                  href={BRAND_LINKS.bookingComUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute top-3.5 left-4 sm:top-4 sm:left-5 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-[#F7F4EC]/92 hover:text-[#C6A65F] transition-colors"
+                >
                   <MapPin className="w-3.5 h-3.5 text-[#C6A65F]" strokeWidth={1.8} />
                   <span>{t.locationCardLabel}</span>
-                </div>
+                </a>
               </div>
 
               <div className="p-5 sm:p-6 pt-2.5 sm:pt-3">

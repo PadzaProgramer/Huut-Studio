@@ -210,7 +210,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onLanguageChange, t }) => 
       {/* Mobile Fullscreen Drawer */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-30 bg-[#162B20] text-[#F7F4EC] flex flex-col justify-between px-6 pt-24 pb-8 overflow-y-auto lg:hidden"
+          className="fixed inset-0 z-30 bg-[#162B20] text-[#F7F4EC] flex flex-col justify-between px-6 pt-24 pb-24 overflow-y-auto lg:hidden"
           role="dialog"
           aria-modal="true"
         >

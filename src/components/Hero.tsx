@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowDown, ChevronLeft, ChevronRight, MapPin, Play } from 'lucide-react';
 import { BRAND_LINKS, Language, REELS_DATA, ReelItem } from '../data/media';
 import { Translations } from '../data/translations';
@@ -22,7 +22,10 @@ interface HeroVideoPanelProps {
 }
 
 /**
- * Full-bleed auto-playing ambient Hero video tile with native poster and zero-flash fallback.
+ * Full-bleed auto-playing ambient Hero video tile.
+ * Uses a dedicated aspect-correct <img> underneath and fades the 9:16 <video> in only once
+ * real frames are playing, avoiding mobile Android/iOS poster-aspect distortion, black flashes,
+ * and hardware-compositor transform clipping.
  */
 const HeroVideoPanel: React.FC<HeroVideoPanelProps> = ({
   reel,
@@ -32,50 +35,101 @@ const HeroVideoPanel: React.FC<HeroVideoPanelProps> = ({
 }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [videoFailed, setVideoFailed] = useState(false);
+  const [videoPlaying, setVideoPlaying] = useState(false);
 
   useEffect(() => {
     setVideoFailed(false);
+    setVideoPlaying(false);
   }, [reel.id]);
+
+  const attemptPlay = useCallback(() => {
+    const vid = videoRef.current;
+    if (!vid || videoFailed || !shouldPlay) return;
+
+    // Enforce muted & playsInline imperatively for strict mobile Chrome/Safari autoplay policies
+    vid.defaultMuted = true;
+    vid.muted = true;
+    vid.playsInline = true;
+    vid.setAttribute('muted', '');
+    vid.setAttribute('playsinline', '');
+
+    if (vid.paused) {
+      vid.play().catch(() => {
+        // Keep fallback image visible if OS power-saving defers autoplay until interaction
+      });
+    }
+  }, [shouldPlay, videoFailed]);
 
   useEffect(() => {
     const vid = videoRef.current;
     if (!vid || videoFailed) return;
 
     if (shouldPlay) {
-      vid.play().catch(() => {});
+      attemptPlay();
     } else {
       vid.pause();
     }
-  }, [shouldPlay, videoFailed, reel.id]);
+  }, [shouldPlay, videoFailed, reel.id, attemptPlay]);
+
+  // If a mobile browser deferred autoplay on initial load, unlock smoothly on first touch/pointer interaction
+  useEffect(() => {
+    if (!shouldPlay || videoFailed || videoPlaying) return;
+
+    const unlockPlayback = () => {
+      attemptPlay();
+    };
+
+    window.addEventListener('touchstart', unlockPlayback, { passive: true, once: true });
+    window.addEventListener('pointerdown', unlockPlayback, { passive: true, once: true });
+    return () => {
+      window.removeEventListener('touchstart', unlockPlayback);
+      window.removeEventListener('pointerdown', unlockPlayback);
+    };
+  }, [shouldPlay, videoFailed, videoPlaying, attemptPlay]);
 
   return (
     <div className="relative w-full h-full overflow-hidden bg-black">
-      {videoFailed ? (
-        <img
-          src={reel.posterUrl}
-          alt={reel.title[lang]}
-          width={900}
-          height={1600}
-          loading="eager"
-          decoding="async"
-          fetchPriority={isPrimaryPoster ? 'high' : 'auto'}
-          referrerPolicy="no-referrer"
-          style={{ objectPosition: reel.objectPosition ?? 'center center' }}
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-      ) : (
+      {/* Crisp aspect-correct fallback image underneath (prevents distorted landscape <video poster> on mobile) */}
+      <img
+        src={reel.posterUrl}
+        alt={reel.title[lang]}
+        width={1024}
+        height={768}
+        loading="eager"
+        decoding="async"
+        fetchPriority={isPrimaryPoster ? 'high' : 'auto'}
+        referrerPolicy="no-referrer"
+        style={{ objectPosition: reel.objectPosition ?? 'center center' }}
+        className="absolute inset-0 z-0 w-full h-full object-cover select-none pointer-events-none"
+      />
+
+      {!videoFailed && (
         <video
           key={reel.id}
           ref={videoRef}
           src={reel.videoUrl}
-          poster={reel.posterUrl}
           autoPlay
           muted
           loop
           playsInline
+          controls={false}
+          disablePictureInPicture
+          disableRemotePlayback
           preload="auto"
+          aria-hidden="true"
+          onLoadedMetadata={attemptPlay}
+          onLoadedData={attemptPlay}
+          onCanPlay={attemptPlay}
+          onPlaying={() => setVideoPlaying(true)}
+          onTimeUpdate={(e) => {
+            if (!videoPlaying && e.currentTarget.currentTime > 0) {
+              setVideoPlaying(true);
+            }
+          }}
           onError={() => setVideoFailed(true)}
-          className="absolute inset-0 w-full h-full object-cover object-center scale-[1.04]"
+          className={`absolute inset-0 z-[1] w-full h-full object-cover object-center pointer-events-none transition-opacity duration-500 ease-out ${
+            videoPlaying ? 'opacity-100' : 'opacity-0'
+          }`}
         />
       )}
     </div>
@@ -142,7 +196,7 @@ export const Hero: React.FC<HeroProps> = ({
       className="relative min-h-[90svh] sm:min-h-[100svh] w-full overflow-hidden bg-black text-[#F7F4EC] flex flex-col isolate"
     >
       {/* Background Video Stage: 3 side-by-side auto-playing videos on desktop, 1 switchable auto-playing video on mobile */}
-      <div className="absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0 z-0 overflow-hidden">
         {isDesktop ? (
           <div className="grid grid-cols-3 w-full h-full divide-x divide-white/10">
             {REELS_DATA.map((reel, idx) => (
@@ -166,11 +220,11 @@ export const Hero: React.FC<HeroProps> = ({
 
         {/* Neutral black bottom & lower-left scrim strictly behind foreground text (zero green tint) */}
         <div
-          className="absolute inset-x-0 bottom-0 h-[72%] bg-gradient-to-t from-black/84 via-black/48 to-transparent pointer-events-none"
+          className="absolute inset-x-0 bottom-0 z-[2] h-[72%] bg-gradient-to-t from-black/84 via-black/48 to-transparent pointer-events-none"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-tr from-black/52 via-black/15 to-transparent pointer-events-none"
+          className="absolute inset-0 z-[2] bg-gradient-to-tr from-black/52 via-black/15 to-transparent pointer-events-none"
           aria-hidden="true"
         />
       </div>

@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { BookingSection } from './components/BookingSection';
 import { Footer } from './components/Footer';
 import { FourSeasons } from './components/FourSeasons';
+import { GuestTestimonials } from './components/GuestTestimonials';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { PhotoGallery } from './components/PhotoGallery';
@@ -27,7 +28,7 @@ export default function App() {
   }, [lang]);
 
   return (
-    <div className="min-h-screen bg-[#F5F2EB] text-[#1A1E1C]">
+    <div className="min-h-screen bg-[#F7F4EC] text-[#182B21] overflow-x-clip">
       <Navbar lang={lang} onLanguageChange={setLang} t={t.nav} />
 
       <main>
@@ -46,6 +47,7 @@ export default function App() {
         <PhotoGallery lang={lang} t={t.gallery} />
         <VacationHomes lang={lang} t={t.homes} />
         <FourSeasons lang={lang} t={t.seasons} />
+        <GuestTestimonials t={t.testimonials} />
         <BookingSection lang={lang} t={t.booking} />
       </main>
 

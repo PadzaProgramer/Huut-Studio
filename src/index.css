@@ -4,21 +4,23 @@
   --font-serif: "Cormorant Garamond", Georgia, Cambria, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --color-linen: #F5F2EB;
-  --color-linen-deep: #EAE4D8;
-  --color-pine: #121614;
-  --color-pine-elevated: #1A201D;
-  --color-cedar: #B87A4B;
-  --color-cedar-hover: #A2673B;
-  --color-charcoal: #1A1E1C;
-  --color-moss: #646B66;
+  --color-linen: #F7F4EC;
+  --color-linen-deep: #ECE7D9;
+  --color-forest: #2B533F;
+  --color-pine: #162B20;
+  --color-pine-elevated: #214030;
+  --color-gold: #C6A65F;
+  --color-gold-hover: #D4B772;
+  --color-gold-deep: #8C6F30;
+  --color-charcoal: #182B21;
+  --color-moss: #4D6357;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #F5F2EB;
-    color: #1A1E1C;
+    background-color: #F7F4EC;
+    color: #182B21;
   }
 
   h1,
@@ -29,7 +31,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #B87A4B;
+    outline: 2px solid #C6A65F;
     outline-offset: 2px;
   }
 }

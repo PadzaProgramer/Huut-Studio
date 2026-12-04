@@ -16,16 +16,16 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ lang, t, nav, weather }) => {
   return (
-    <footer id="location" className="bg-[#121614] text-[#F5F2EB] border-t border-white/8">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+    <footer id="location" className="bg-[#162B20] text-[#F7F4EC] border-t border-[#C6A65F]/20">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-20 lg:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
           {/* Brand Column */}
-          <Reveal className="lg:col-span-4 space-y-6">
+          <Reveal className="lg:col-span-4 space-y-4 sm:space-y-6">
             <a href="#top" aria-label={BRAND_LINKS.brandName} className="inline-block">
               <HuutLogo variant="full" tone="light" />
             </a>
 
-            <p className="text-sm text-[#F5F2EB]/68 leading-relaxed max-w-sm font-light">
+            <p className="text-xs sm:text-sm text-[#F7F4EC]/72 leading-relaxed max-w-sm font-light">
               {t.tagline}
             </p>
 
@@ -33,42 +33,42 @@ export const Footer: React.FC<FooterProps> = ({ lang, t, nav, weather }) => {
               href={BRAND_LINKS.instagramReelsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 text-sm text-[#F5F2EB]/85 hover:text-[#B87A4B] transition-colors py-1"
+              className="inline-flex items-center gap-2.5 text-xs sm:text-sm text-[#F7F4EC]/88 hover:text-[#C6A65F] transition-colors py-1"
             >
-              <Instagram className="w-4 h-4 text-[#B87A4B]" strokeWidth={1.7} />
+              <Instagram className="w-4 h-4 text-[#C6A65F]" strokeWidth={1.7} />
               <span>{t.instagramBtn}</span>
               <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
             </a>
           </Reveal>
 
-          {/* Navigation Mirror */}
+          {/* Navigation Mirror (inline wrapped row on mobile/tablet, vertical list on lg) */}
           <Reveal delayMs={80} className="lg:col-span-3">
-            <p className="text-xs tracking-[0.2em] uppercase text-[#F5F2EB]/50 mb-5">
+            <p className="text-xs tracking-[0.2em] uppercase text-[#C6A65F]/80 mb-3 lg:mb-5">
               {t.navTitle}
             </p>
-            <ul className="space-y-3 text-sm text-[#F5F2EB]/78">
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 lg:block lg:space-y-3 text-xs sm:text-sm text-[#F7F4EC]/80">
               <li>
-                <a href="#reels" className="hover:text-[#B87A4B] transition-colors">
+                <a href="#reels" className="hover:text-[#C6A65F] transition-colors">
                   {nav.reels}
                 </a>
               </li>
               <li>
-                <a href="#gallery" className="hover:text-[#B87A4B] transition-colors">
+                <a href="#gallery" className="hover:text-[#C6A65F] transition-colors">
                   {nav.gallery}
                 </a>
               </li>
               <li>
-                <a href="#homes" className="hover:text-[#B87A4B] transition-colors">
+                <a href="#homes" className="hover:text-[#C6A65F] transition-colors">
                   {nav.homes}
                 </a>
               </li>
               <li>
-                <a href="#seasons" className="hover:text-[#B87A4B] transition-colors">
+                <a href="#seasons" className="hover:text-[#C6A65F] transition-colors">
                   {nav.experience}
                 </a>
               </li>
               <li>
-                <a href="#booking" className="hover:text-[#B87A4B] transition-colors">
+                <a href="#booking" className="hover:text-[#C6A65F] transition-colors">
                   {nav.book}
                 </a>
               </li>
@@ -77,8 +77,8 @@ export const Footer: React.FC<FooterProps> = ({ lang, t, nav, weather }) => {
 
           {/* Sleek Architectural Location Card */}
           <Reveal delayMs={150} className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-md border border-white/12 bg-[#1A201D]">
-              <div className="relative h-44 sm:h-48 overflow-hidden">
+            <div className="relative overflow-hidden rounded-md border border-[#C6A65F]/25 bg-[#214030]">
+              <div className="relative h-32 sm:h-44 lg:h-48 overflow-hidden">
                 <img
                   src={PHOTO_ASSETS.gardenPathway}
                   alt={t.locationCardTitle}
@@ -86,38 +86,38 @@ export const Footer: React.FC<FooterProps> = ({ lang, t, nav, weather }) => {
                   className="w-full h-full object-cover object-center"
                 />
                 <div
-                  className="absolute inset-0 bg-gradient-to-t from-[#1A201D] via-[#1A201D]/40 to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#214030] via-[#214030]/40 to-transparent"
                   aria-hidden="true"
                 />
-                <div className="absolute top-4 left-5 flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-[#F5F2EB]/85">
-                  <MapPin className="w-3.5 h-3.5 text-[#B87A4B]" strokeWidth={1.8} />
+                <div className="absolute top-3.5 left-4 sm:top-4 sm:left-5 flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-[#F7F4EC]/90">
+                  <MapPin className="w-3.5 h-3.5 text-[#C6A65F]" strokeWidth={1.8} />
                   <span>{t.locationCardLabel}</span>
                 </div>
               </div>
 
-              <div className="p-6 pt-3">
-                <h3 className="font-editorial text-2xl sm:text-3xl font-normal text-[#F5F2EB]">
+              <div className="p-5 sm:p-6 pt-2.5 sm:pt-3">
+                <h3 className="font-editorial text-2xl sm:text-3xl font-normal text-[#F7F4EC]">
                   {t.locationCardTitle}
                 </h3>
-                <p className="mt-1 text-xs tracking-wide text-[#B87A4B]">
+                <p className="mt-1 text-xs tracking-wide text-[#C6A65F]">
                   {t.locationCardAddress}
                 </p>
-                <p className="mt-2.5 text-xs sm:text-sm text-[#F5F2EB]/70 leading-relaxed font-light">
+                <p className="mt-2 text-xs sm:text-sm text-[#F7F4EC]/74 leading-relaxed font-light">
                   {t.locationCardDesc}
                 </p>
 
                 <LocationWeatherPanel lang={lang} weather={weather} />
 
-                <div className="mt-6 flex flex-wrap items-center gap-3">
+                <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-3">
                   <a
                     href={BRAND_LINKS.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] bg-[#B87A4B] hover:bg-[#A2673B] text-[#F5F2EB] text-xs sm:text-sm font-medium tracking-wide rounded-sm transition-colors duration-200 whitespace-nowrap"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] bg-[#C6A65F] hover:bg-[#D5B975] text-[#162B20] text-xs sm:text-sm font-semibold tracking-wide rounded-sm transition-colors duration-200 whitespace-nowrap"
                   >
-                    <MapPin className="w-4 h-4" strokeWidth={1.7} />
+                    <MapPin className="w-4 h-4" strokeWidth={1.8} />
                     <span>{t.openMapsBtn}</span>
-                    <ArrowUpRight className="w-4 h-4" strokeWidth={1.7} />
+                    <ArrowUpRight className="w-4 h-4" strokeWidth={1.8} />
                   </a>
                 </div>
               </div>
@@ -126,7 +126,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, t, nav, weather }) => {
         </div>
 
         {/* Quiet Copyright Bar */}
-        <div className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#F5F2EB]/50">
+        <div className="mt-10 sm:mt-16 pt-6 sm:pt-8 border-t border-[#C6A65F]/18 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4 text-xs text-[#F7F4EC]/55">
           <p>{t.copyright}</p>
           <p className="tracking-wide">{BRAND_LINKS.brandName}</p>
         </div>

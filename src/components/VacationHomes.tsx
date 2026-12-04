@@ -22,6 +22,7 @@ interface VacationHomesProps {
 
 export const VacationHomes: React.FC<VacationHomesProps> = ({ lang, t }) => {
   const [slideIndex, setSlideIndex] = useState(0);
+  const [showDetailsMobile, setShowDetailsMobile] = useState(false);
   const currentSlide = CABIN_SLIDES[slideIndex];
 
   const handlePrev = () => {
@@ -73,13 +74,13 @@ export const VacationHomes: React.FC<VacationHomesProps> = ({ lang, t }) => {
   return (
     <section
       id="homes"
-      className="bg-[#F5F2EB] text-[#1A1E1C] py-20 sm:py-28 border-t border-[#1A1E1C]/10"
+      className="bg-[#F7F4EC] text-[#182B21] py-12 sm:py-20 lg:py-28 border-t border-[#2B533F]/14"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-stretch">
           {/* Left Dominant Visual Column: Interactive Architectural Slider */}
           <Reveal className="lg:col-span-7 flex flex-col">
-            <div className="relative flex-1 min-h-[420px] sm:min-h-[540px] lg:min-h-full overflow-hidden rounded-md bg-[#121614]">
+            <div className="relative flex-1 min-h-[280px] sm:min-h-[480px] lg:min-h-full overflow-hidden rounded-md bg-[#162B20]">
               {CABIN_SLIDES.map((slide, idx) => (
                 <img
                   key={slide.id}
@@ -94,33 +95,33 @@ export const VacationHomes: React.FC<VacationHomesProps> = ({ lang, t }) => {
 
               {/* Subtle Bottom Scrim for Slide Caption & Controls */}
               <div
-                className="absolute inset-0 bg-gradient-to-t from-[#121614]/84 via-transparent to-[#121614]/20 pointer-events-none"
+                className="absolute inset-0 bg-gradient-to-t from-[#162B20]/88 via-transparent to-[#162B20]/20 pointer-events-none"
                 aria-hidden="true"
               />
 
               {/* Top Right Tabular Slide Counter */}
-              <div className="absolute top-5 right-5 text-xs tracking-[0.2em] text-[#F5F2EB]/90 bg-[#121614]/55 backdrop-blur-sm px-3 py-1.5 rounded-sm tabular-nums">
+              <div className="absolute top-4 right-4 sm:top-5 sm:right-5 text-xs tracking-[0.2em] text-[#F7F4EC]/90 bg-[#162B20]/65 backdrop-blur-sm border border-[#C6A65F]/25 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-sm tabular-nums">
                 {String(slideIndex + 1).padStart(2, '0')} /{' '}
                 {String(CABIN_SLIDES.length).padStart(2, '0')}
               </div>
 
               {/* Bottom Caption & Navigation Controls */}
-              <div className="absolute bottom-0 inset-x-0 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
-                <div className="text-[#F5F2EB]">
-                  <h3 className="font-editorial text-2xl sm:text-3xl font-normal leading-tight">
+              <div className="absolute bottom-0 inset-x-0 p-4 sm:p-8 flex items-end justify-between gap-4">
+                <div className="text-[#F7F4EC] min-w-0">
+                  <h3 className="font-editorial text-xl sm:text-3xl font-normal leading-tight">
                     {currentSlide.label[lang]}
                   </h3>
-                  <p className="mt-1 text-xs sm:text-sm text-[#F5F2EB]/78 font-light">
+                  <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-[#F7F4EC]/80 font-light line-clamp-2">
                     {currentSlide.detail[lang]}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2.5 shrink-0">
+                <div className="flex items-center gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={handlePrev}
                     aria-label={t.prevSlide}
-                    className="min-w-[44px] min-h-[44px] rounded-full bg-[#121614]/60 hover:bg-[#B87A4B] border border-white/25 hover:border-[#B87A4B] text-[#F5F2EB] inline-flex items-center justify-center transition-colors duration-200 cursor-pointer"
+                    className="min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] rounded-full bg-[#162B20]/70 hover:bg-[#C6A65F] border border-[#C6A65F]/35 hover:border-[#C6A65F] text-[#F7F4EC] hover:text-[#162B20] inline-flex items-center justify-center transition-colors duration-200 cursor-pointer"
                   >
                     <ChevronLeft className="w-5 h-5" strokeWidth={1.6} />
                   </button>
@@ -128,7 +129,7 @@ export const VacationHomes: React.FC<VacationHomesProps> = ({ lang, t }) => {
                     type="button"
                     onClick={handleNext}
                     aria-label={t.nextSlide}
-                    className="min-w-[44px] min-h-[44px] rounded-full bg-[#121614]/60 hover:bg-[#B87A4B] border border-white/25 hover:border-[#B87A4B] text-[#F5F2EB] inline-flex items-center justify-center transition-colors duration-200 cursor-pointer"
+                    className="min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] rounded-full bg-[#162B20]/70 hover:bg-[#C6A65F] border border-[#C6A65F]/35 hover:border-[#C6A65F] text-[#F7F4EC] hover:text-[#162B20] inline-flex items-center justify-center transition-colors duration-200 cursor-pointer"
                   >
                     <ChevronRight className="w-5 h-5" strokeWidth={1.6} />
                   </button>
@@ -136,8 +137,8 @@ export const VacationHomes: React.FC<VacationHomesProps> = ({ lang, t }) => {
               </div>
             </div>
 
-            {/* Interactive Thin Architectural Slide Selector Strip */}
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mt-3">
+            {/* Interactive Thin Architectural Slide Selector Strip (single compact row on mobile) */}
+            <div className="grid grid-cols-6 gap-1.5 sm:gap-2 mt-2.5 sm:mt-3">
               {CABIN_SLIDES.map((slide, idx) => (
                 <button
                   key={slide.id}
@@ -149,13 +150,13 @@ export const VacationHomes: React.FC<VacationHomesProps> = ({ lang, t }) => {
                   <span
                     className={`block h-[2px] w-full transition-colors duration-300 ${
                       idx === slideIndex
-                        ? 'bg-[#B87A4B]'
-                        : 'bg-[#1A1E1C]/15 group-hover:bg-[#1A1E1C]/35'
+                        ? 'bg-[#2B533F]'
+                        : 'bg-[#2B533F]/18 group-hover:bg-[#2B533F]/45'
                     }`}
                   />
                   <span
-                    className={`mt-2 block text-[11px] truncate transition-colors ${
-                      idx === slideIndex ? 'text-[#1A1E1C] font-medium' : 'text-[#646B66]'
+                    className={`hidden sm:block mt-2 text-[11px] truncate transition-colors ${
+                      idx === slideIndex ? 'text-[#182B21] font-medium' : 'text-[#4D6357]'
                     }`}
                   >
                     {slide.label[lang]}
@@ -168,66 +169,94 @@ export const VacationHomes: React.FC<VacationHomesProps> = ({ lang, t }) => {
           {/* Right Editorial Details & Amenities Column */}
           <Reveal delayMs={140} className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <p className="text-xs tracking-[0.22em] uppercase text-[#B87A4B] font-medium mb-3">
+              <p className="text-xs tracking-[0.22em] uppercase text-[#2B533F] font-semibold mb-2 sm:mb-3">
                 {t.eyebrow}
               </p>
               <h2
-                className="font-editorial font-normal text-[#1A1E1C] leading-[1.08]"
-                style={{ fontSize: 'clamp(2.1rem, 3.5vw, 3.2rem)' }}
+                className="font-editorial font-normal text-[#182B21] leading-[1.08]"
+                style={{ fontSize: 'clamp(1.95rem, 3.5vw, 3.2rem)' }}
               >
                 {t.title}
               </h2>
-              <p className="mt-4 text-sm sm:text-[15px] text-[#646B66] leading-relaxed">
+              <p className="mt-3 sm:mt-4 text-xs sm:text-[15px] text-[#4D6357] leading-relaxed">
                 {t.lead}
               </p>
 
               {/* Clean Architectural Specifications Strip (Unboxed Editorial Metadata) */}
-              <div className="grid grid-cols-3 gap-4 py-6 my-7 border-y border-[#1A1E1C]/12">
+              <div className="grid grid-cols-3 gap-3 sm:gap-4 py-4 my-5 sm:py-6 sm:my-7 border-y border-[#2B533F]/16">
                 <div>
-                  <span className="block text-[11px] uppercase tracking-[0.15em] text-[#646B66]">
+                  <span className="block text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#4D6357]">
                     {t.specs.capacityLabel}
                   </span>
-                  <span className="mt-1 block text-sm sm:text-[15px] font-medium text-[#1A1E1C] tabular-nums">
+                  <span className="mt-1 block text-xs sm:text-[15px] font-medium text-[#182B21] tabular-nums">
                     {t.specs.capacityValue}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[11px] uppercase tracking-[0.15em] text-[#646B66]">
+                  <span className="block text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#4D6357]">
                     {t.specs.bedroomsLabel}
                   </span>
-                  <span className="mt-1 block text-sm sm:text-[15px] font-medium text-[#1A1E1C]">
+                  <span className="mt-1 block text-xs sm:text-[15px] font-medium text-[#182B21]">
                     {t.specs.bedroomsValue}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[11px] uppercase tracking-[0.15em] text-[#646B66]">
+                  <span className="block text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#4D6357]">
                     {t.specs.ratingLabel}
                   </span>
-                  <span className="mt-1 block text-sm sm:text-[15px] font-medium text-[#1A1E1C] tabular-nums">
+                  <span className="mt-1 block text-xs sm:text-[15px] font-medium text-[#2B533F] tabular-nums">
                     {t.specs.ratingValue}
                   </span>
                 </div>
               </div>
 
-              <p className="text-xs text-[#646B66] mb-6 leading-relaxed tabular-nums">
+              <p className="text-xs text-[#4D6357] mb-4 sm:mb-6 leading-relaxed tabular-nums">
                 {t.awardNote}
               </p>
 
-              {/* Comforts & Architectural Amenities */}
-              <p className="text-xs tracking-[0.18em] uppercase text-[#646B66] font-medium mb-4">
-                {t.amenitiesTitle}
-              </p>
+              {/* Comforts & Architectural Amenities (Grouped 2-col compact grid on mobile, full list on sm+) */}
+              <div className="flex items-center justify-between gap-3 mb-3 sm:mb-4">
+                <p className="text-xs tracking-[0.18em] uppercase text-[#4D6357] font-medium">
+                  {t.amenitiesTitle}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setShowDetailsMobile((prev) => !prev)}
+                  className="sm:hidden py-1.5 text-[11px] font-medium text-[#2B533F] underline underline-offset-4 cursor-pointer"
+                >
+                  {showDetailsMobile ? t.hideAmenityDetails : t.showAmenityDetails}
+                </button>
+              </div>
 
-              <ul className="divide-y divide-[#1A1E1C]/8">
+              <ul
+                className={
+                  showDetailsMobile
+                    ? 'divide-y divide-[#2B533F]/10'
+                    : 'grid grid-cols-2 gap-x-3 gap-y-2.5 sm:block sm:divide-y sm:divide-[#2B533F]/10'
+                }
+              >
                 {amenities.map(({ key, icon: Icon, title, desc }) => (
-                  <li key={key} className="py-3.5 flex items-start gap-3.5">
+                  <li
+                    key={key}
+                    className={
+                      showDetailsMobile
+                        ? 'py-2.5 sm:py-3.5 flex items-start gap-3'
+                        : 'py-1.5 sm:py-3.5 flex items-start gap-2.5 sm:gap-3.5 last:col-span-2 sm:last:col-span-1'
+                    }
+                  >
                     <Icon
-                      className="w-[18px] h-[18px] text-[#B87A4B] shrink-0 mt-0.5"
+                      className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#8C6F30] shrink-0 mt-0.5"
                       strokeWidth={1.6}
                     />
                     <div className="min-w-0">
-                      <h3 className="text-sm font-medium text-[#1A1E1C]">{title}</h3>
-                      <p className="mt-0.5 text-xs sm:text-[13px] text-[#646B66] leading-relaxed">
+                      <h3 className="text-xs sm:text-sm font-medium text-[#182B21] leading-snug">
+                        {title}
+                      </h3>
+                      <p
+                        className={`${
+                          showDetailsMobile ? 'block' : 'hidden sm:block'
+                        } mt-0.5 text-xs sm:text-[13px] text-[#4D6357] leading-relaxed`}
+                      >
                         {desc}
                       </p>
                     </div>
@@ -236,13 +265,13 @@ export const VacationHomes: React.FC<VacationHomesProps> = ({ lang, t }) => {
               </ul>
             </div>
 
-            <div className="mt-8 pt-2">
+            <div className="mt-6 sm:mt-8 pt-2">
               <a
                 href="#booking"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 min-h-[48px] bg-[#121614] hover:bg-[#B87A4B] text-[#F5F2EB] text-sm font-medium tracking-wide rounded-sm transition-colors duration-200 whitespace-nowrap"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[46px] sm:min-h-[48px] bg-[#2B533F] hover:bg-[#1E3D2D] text-[#F7F4EC] text-sm font-medium tracking-wide rounded-sm transition-colors duration-200 whitespace-nowrap"
               >
                 <span>{t.cta}</span>
-                <ArrowRight className="w-4 h-4" strokeWidth={1.7} />
+                <ArrowRight className="w-4 h-4 text-[#C6A65F]" strokeWidth={1.8} />
               </a>
             </div>
           </Reveal>

@@ -46,6 +46,8 @@ export interface Translations {
     prevPhoto: string;
     nextPhoto: string;
     closeLightbox: string;
+    showAllPhotos: string;
+    showFewerPhotos: string;
   };
   homes: {
     eyebrow: string;
@@ -73,11 +75,30 @@ export interface Translations {
     cta: string;
     prevSlide: string;
     nextSlide: string;
+    showAmenityDetails: string;
+    hideAmenityDetails: string;
   };
   seasons: {
     eyebrow: string;
     title: string;
     subtitle: string;
+  };
+  testimonials: {
+    eyebrow: string;
+    title: string;
+    ratingSummary: string;
+    ratingMeta: string;
+    prevLabel: string;
+    nextLabel: string;
+    starsAriaLabel: string;
+    items: Array<{
+      id: string;
+      quote: string;
+      author: string;
+      origin: string;
+      stayContext: string;
+      rating: number;
+    }>;
   };
   booking: {
     eyebrow: string;
@@ -190,6 +211,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       prevPhoto: 'Prethodna fotografija',
       nextPhoto: 'Sledeća fotografija',
       closeLightbox: 'Zatvori galeriju',
+      showAllPhotos: 'Prikaži sve fotografije',
+      showFewerPhotos: 'Prikaži manje',
     },
     homes: {
       eyebrow: 'Naše kućice',
@@ -238,11 +261,69 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       cta: 'Pošalji upit za termin',
       prevSlide: 'Prethodna slika',
       nextSlide: 'Sledeća slika',
+      showAmenityDetails: 'Prikaži detalje sadržaja',
+      hideAmenityDetails: 'Sakrij detalje',
     },
     seasons: {
       eyebrow: 'Zlatibor tokom cele godine',
       title: 'Četiri lica iste tišine',
       subtitle: 'Izaberite godišnje doba i pogledajte stvarnu atmosferu u Huut kućicama na Zlatiboru.',
+    },
+    testimonials: {
+      eyebrow: 'Utisci gostiju',
+      title: 'Reči onih koji su pronašli svoj mir',
+      ratingSummary: '9.9',
+      ratingMeta: '175 recenzija na Booking.com · Lokacija 10.0 · Osoblje 10.0',
+      prevLabel: 'Prethodni utisak',
+      nextLabel: 'Sledeći utisak',
+      starsAriaLabel: 'Ocena 5 od 5 zvezdica',
+      items: [
+        {
+          id: 't-milica',
+          quote:
+            'Buđenje uz pogled na zlatiborske padine pod snegom i potpunu tišinu bilo je neprocenjivo. Kuća je besprekorno čista, topla i osmišljena sa toliko ukusa da nismo imali želju ni da izađemo u centar.',
+          author: 'Milica & Marko',
+          origin: 'Beograd',
+          stayContext: 'Zimski boravak · Par',
+          rating: 5,
+        },
+        {
+          id: 't-jelena',
+          quote:
+            'Na samo šest minuta od gužve, a osećaj je kao da ste na potpuno drugoj planini. Naš pas je uživao na livadama ispred kuće, a mi u jutarnjoj kafi na terasi i zalascima sunca iznad Gajeva.',
+          author: 'Jelena V.',
+          origin: 'Novi Sad',
+          stayContext: 'Prolećni vikend · Pet-friendly boravak',
+          rating: 5,
+        },
+        {
+          id: 't-nikola',
+          quote:
+            'Arhitektura koja se savršeno uklapa u prirodu — puno prirodnog drveta, panoramski prozori i viseća fotelja u kojoj sam proveo celo popodne. Domaćini su izuzetno predusretljivi i nenametljivi.',
+          author: 'Nikola D.',
+          origin: 'Beograd',
+          stayContext: 'Porodični odmor · Leto',
+          rating: 5,
+        },
+        {
+          id: 't-ana',
+          quote:
+            'Najlepši smeštaj na Zlatiboru u kom smo boravili. Kuhinja ima sve što vam može zatrebati, kreveti su izuzetno udobni, a večeri pod zvezdanim nebom uz zidani roštilj ostaće nam u sećanju.',
+          author: 'Ana & Stefan',
+          origin: 'Niš',
+          stayContext: 'Jesenji beg · 4 noćenja',
+          rating: 5,
+        },
+        {
+          id: 't-tamar',
+          quote:
+            'Retko se desi da prostor uživo izgleda još lepše nego na fotografijama. Besprekorna čistoća, brz internet za rad sa planine i mir koji vam zaista napuni baterije za samo jedan vikend.',
+          author: 'Tamara K.',
+          origin: 'Podgorica',
+          stayContext: 'Produženi vikend · 6 gostiju',
+          rating: 5,
+        },
+      ],
     },
     booking: {
       eyebrow: 'Lični upit za rezervaciju',
@@ -357,6 +438,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       prevPhoto: 'Previous photograph',
       nextPhoto: 'Next photograph',
       closeLightbox: 'Close gallery',
+      showAllPhotos: 'Show all photos',
+      showFewerPhotos: 'Show fewer',
     },
     homes: {
       eyebrow: 'Our Vacation Homes',
@@ -405,11 +488,69 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       cta: 'Inquire for Dates',
       prevSlide: 'Previous photo',
       nextSlide: 'Next photo',
+      showAmenityDetails: 'Show amenity details',
+      hideAmenityDetails: 'Hide details',
     },
     seasons: {
       eyebrow: 'Zlatibor Year-Round',
       title: 'Four expressions of one retreat',
       subtitle: 'Select a season to preview the real atmosphere awaiting you at Huut Vacation Homes.',
+    },
+    testimonials: {
+      eyebrow: 'Guest Impressions',
+      title: 'Words from those who found stillness',
+      ratingSummary: '9.9',
+      ratingMeta: '175 verified Booking.com reviews · Location 10.0 · Hospitality 10.0',
+      prevLabel: 'Previous review',
+      nextLabel: 'Next review',
+      starsAriaLabel: 'Rated 5 out of 5 stars',
+      items: [
+        {
+          id: 't-milica',
+          quote:
+            'Waking up to snow-dusted Zlatibor slopes and complete silence was unforgettable. The home is immaculate, warm, and so thoughtfully designed that we barely wanted to leave for town.',
+          author: 'Milica & Marko',
+          origin: 'Belgrade',
+          stayContext: 'Winter Stay · Couple',
+          rating: 5,
+        },
+        {
+          id: 't-jelena',
+          quote:
+            'Just six minutes from the center, yet it feels like an entirely different mountain. Our dog roamed happily across the meadows right outside while we lingered over morning coffee on the terrace.',
+          author: 'Jelena V.',
+          origin: 'Novi Sad',
+          stayContext: 'Spring Weekend · Pet-Friendly Stay',
+          rating: 5,
+        },
+        {
+          id: 't-nikola',
+          quote:
+            'Architecture that belongs to its landscape — warm natural timber, panoramic windows, and a reading hammock I spent the whole afternoon in. The hosts were gracious and effortless to communicate with.',
+          author: 'Nikola D.',
+          origin: 'Belgrade',
+          stayContext: 'Family Retreat · Summer',
+          rating: 5,
+        },
+        {
+          id: 't-ana',
+          quote:
+            'Easily the finest place we have stayed on Zlatibor. Every kitchen detail is considered, the beds are wonderfully comfortable, and evenings under clear skies by the brick barbecue were magical.',
+          author: 'Ana & Stefan',
+          origin: 'Niš',
+          stayContext: 'Autumn Escape · 4 Nights',
+          rating: 5,
+        },
+        {
+          id: 't-tamar',
+          quote:
+            'Rarely does a home feel even better in person than in photographs. Spotless interiors, fast Wi-Fi for remote work from the mountains, and a rare stillness that resets you in a single weekend.',
+          author: 'Tamara K.',
+          origin: 'Podgorica',
+          stayContext: 'Long Weekend · 6 Guests',
+          rating: 5,
+        },
+      ],
     },
     booking: {
       eyebrow: 'Direct Reservation Inquiry',

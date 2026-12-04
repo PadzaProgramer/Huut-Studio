@@ -85,7 +85,7 @@ const ReelCard: React.FC<ReelCardProps> = ({
       type="button"
       onClick={onSelect}
       aria-label={`${watchLabel}: ${reel.title[lang]}`}
-      className="group block relative flex-none w-[76vw] sm:w-[46vw] lg:w-full snap-center aspect-[9/16] overflow-hidden rounded-lg bg-[#1A201D] text-left cursor-pointer focus-visible:outline-[#B87A4B] isolate"
+      className="group block relative flex-none w-[62vw] max-w-[250px] sm:w-[44vw] sm:max-w-[320px] lg:w-full lg:max-w-none snap-center aspect-[9/16] overflow-hidden rounded-lg bg-black text-left cursor-pointer focus-visible:outline-[#C6A65F] isolate"
     >
       {/* Unified media viewport wrapper so scale never creates seams between layers */}
       <div className="absolute inset-0 overflow-hidden transition-transform duration-700 ease-out group-hover:scale-[1.03]">
@@ -100,7 +100,7 @@ const ReelCard: React.FC<ReelCardProps> = ({
           />
         )}
 
-        {/* Authentic @huut_zlatibor vertical 9:16 MP4 preview (slight scale-105 crops baked letterbox edges) */}
+        {/* Authentic @huut_zlatibor vertical 9:16 MP4 preview (slight scale-104 crops baked letterbox edges) */}
         {!videoErrored && (
           <video
             ref={videoRef}
@@ -118,38 +118,38 @@ const ReelCard: React.FC<ReelCardProps> = ({
         )}
       </div>
 
-      {/* Measured vertical contrast scrim */}
+      {/* Subtle neutral bottom-only scrim strictly behind caption (zero green tint over video) */}
       <div
-        className="absolute inset-0 bg-gradient-to-t from-[#121614]/92 via-[#121614]/15 to-[#121614]/35 pointer-events-none"
+        className="absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-black/70 via-black/25 to-transparent pointer-events-none"
         aria-hidden="true"
       />
 
       {/* Top quiet metadata: index & tabular duration */}
-      <div className="absolute top-4 inset-x-4 flex items-center justify-between text-xs text-[#F5F2EB]/90 tabular-nums tracking-wider pointer-events-none">
-        <span className="font-light text-[#F5F2EB]/75">
+      <div className="absolute top-4 inset-x-4 flex items-center justify-between text-xs text-white/95 tabular-nums tracking-wider pointer-events-none">
+        <span className="font-light text-white/85 drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">
           {String(index + 1).padStart(2, '0')}
         </span>
-        <span className="font-medium bg-[#121614]/60 backdrop-blur-sm px-2.5 py-1 rounded-sm">
+        <span className="font-medium bg-black/45 backdrop-blur-sm px-2.5 py-1 rounded-sm border border-white/15">
           {reel.duration}
         </span>
       </div>
 
       {/* Center subtle play affordance */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <span className="w-14 h-14 rounded-full bg-[#121614]/50 backdrop-blur-md border border-white/30 flex items-center justify-center transition-all duration-200 group-hover:scale-110 group-hover:bg-[#B87A4B] group-hover:border-[#B87A4B]">
-          <Play className="w-5 h-5 text-[#F5F2EB] fill-current ml-0.5" />
+        <span className="w-14 h-14 rounded-full bg-black/40 backdrop-blur-md border border-white/30 flex items-center justify-center transition-all duration-200 group-hover:scale-110 group-hover:bg-[#C6A65F] group-hover:border-[#C6A65F]">
+          <Play className="w-5 h-5 text-white group-hover:text-[#162B20] fill-current ml-0.5 transition-colors duration-200" />
         </span>
       </div>
 
       {/* Bottom editorial reel title & caption */}
-      <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 pointer-events-none">
-        <p className="text-[11px] tracking-[0.18em] uppercase text-[#B87A4B] mb-1.5">
+      <div className="absolute bottom-0 inset-x-0 p-4 sm:p-6 pointer-events-none">
+        <p className="text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-[#C6A65F] mb-1 sm:mb-1.5">
           {BRAND_LINKS.instagramHandle}
         </p>
-        <h3 className="font-editorial text-2xl font-normal text-[#F5F2EB] leading-tight">
+        <h3 className="font-editorial text-xl sm:text-2xl font-normal text-[#F7F4EC] leading-tight">
           {reel.title[lang]}
         </h3>
-        <p className="mt-1.5 text-xs text-[#F5F2EB]/78 line-clamp-2 font-light leading-relaxed">
+        <p className="mt-1 sm:mt-1.5 text-[11px] sm:text-xs text-[#F7F4EC]/80 line-clamp-2 font-light leading-relaxed">
           {reel.subtitle[lang]}
         </p>
       </div>
@@ -275,23 +275,23 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({
   return (
     <section
       id="reels"
-      className="bg-[#121614] text-[#F5F2EB] py-20 sm:py-28 border-t border-white/8"
+      className="bg-[#162B20] text-[#F7F4EC] py-12 sm:py-20 lg:py-28 border-t border-[#C6A65F]/20"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         {/* Editorial Header */}
         <Reveal>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 sm:mb-14">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 lg:gap-8 mb-6 sm:mb-12 lg:mb-14">
             <div className="max-w-2xl">
-              <p className="text-xs tracking-[0.22em] uppercase text-[#B87A4B] font-medium mb-3">
+              <p className="text-xs tracking-[0.22em] uppercase text-[#C6A65F] font-medium mb-2 sm:mb-3">
                 {t.eyebrow}
               </p>
               <h2
-                className="font-editorial font-normal text-[#F5F2EB] leading-[1.08]"
-                style={{ fontSize: 'clamp(2.1rem, 3.8vw, 3.4rem)' }}
+                className="font-editorial font-normal text-[#F7F4EC] leading-[1.08]"
+                style={{ fontSize: 'clamp(1.95rem, 3.8vw, 3.4rem)' }}
               >
                 {t.title}
               </h2>
-              <p className="mt-4 text-sm sm:text-[15px] text-[#F5F2EB]/72 leading-relaxed font-light max-w-xl">
+              <p className="mt-2.5 sm:mt-4 text-xs sm:text-[15px] text-[#F7F4EC]/75 leading-relaxed font-light max-w-xl">
                 {t.subtitle}
               </p>
             </div>
@@ -300,9 +300,9 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({
               href={BRAND_LINKS.instagramReelsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[46px] border border-white/20 hover:border-[#B87A4B] bg-white/[0.03] hover:bg-[#B87A4B]/15 text-[#F5F2EB] text-sm font-medium tracking-wide rounded-sm transition-colors duration-200 whitespace-nowrap shrink-0 self-start lg:self-end"
+              className="inline-flex items-center justify-center gap-2 sm:gap-2.5 px-4 sm:px-6 py-2.5 sm:py-3.5 min-h-[44px] border border-[#C6A65F]/35 hover:border-[#C6A65F] bg-[#2B533F]/50 hover:bg-[#2B533F] text-[#F7F4EC] text-xs sm:text-sm font-medium tracking-wide rounded-sm transition-colors duration-200 whitespace-nowrap shrink-0 self-start lg:self-end"
             >
-              <Instagram className="w-4 h-4 text-[#B87A4B]" strokeWidth={1.7} />
+              <Instagram className="w-4 h-4 text-[#C6A65F]" strokeWidth={1.7} />
               <span>{t.followCta}</span>
               <ExternalLink className="w-3.5 h-3.5 opacity-60" strokeWidth={1.6} />
             </a>
@@ -310,13 +310,13 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({
         </Reveal>
 
         {/* Mobile swipe hint */}
-        <p className="lg:hidden text-xs text-[#F5F2EB]/50 tracking-wide mb-4">
+        <p className="lg:hidden text-[11px] uppercase tracking-[0.16em] text-[#C6A65F]/80 mb-3">
           {t.swipeHint}
         </p>
 
         {/* Horizontal snap-scroll carousel on mobile, balanced 3-column editorial grid on desktop */}
         <Reveal delayMs={120}>
-          <div className="flex lg:grid lg:grid-cols-3 gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2 -mx-5 px-5 lg:mx-0 lg:px-0">
+          <div className="flex lg:grid lg:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2 -mx-5 px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0">
             {REELS_DATA.map((reel, idx) => (
               <ReelCard
                 key={reel.id}
@@ -335,7 +335,7 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({
       {/* Fullscreen Vertical 9:16 Video Lightbox Modal */}
       {activeReel && activeIndex !== null && (
         <div
-          className="fixed inset-0 z-50 bg-[#0A0D0B]/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#0D1B14]/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={activeReel.title[lang]}
@@ -346,7 +346,7 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({
             type="button"
             onClick={closeReel}
             aria-label={t.close}
-            className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 min-w-[44px] min-h-[44px] rounded-full bg-white/10 hover:bg-white/20 text-[#F5F2EB] inline-flex items-center justify-center transition-colors cursor-pointer"
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 min-w-[44px] min-h-[44px] rounded-full bg-[#2B533F]/60 hover:bg-[#C6A65F] text-[#F7F4EC] hover:text-[#162B20] inline-flex items-center justify-center transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" strokeWidth={1.8} />
           </button>
@@ -359,7 +359,7 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({
               goPrev();
             }}
             aria-label={t.prevReel}
-            className="hidden sm:inline-flex items-center justify-center min-w-[48px] min-h-[48px] rounded-full bg-white/10 hover:bg-white/20 text-[#F5F2EB] mr-5 transition-colors cursor-pointer shrink-0"
+            className="hidden sm:inline-flex items-center justify-center min-w-[48px] min-h-[48px] rounded-full bg-[#2B533F]/60 hover:bg-[#C6A65F] text-[#F7F4EC] hover:text-[#162B20] mr-5 transition-colors cursor-pointer shrink-0"
           >
             <ChevronLeft className="w-6 h-6" strokeWidth={1.6} />
           </button>
@@ -367,7 +367,7 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({
           {/* Strict 9:16 Vertical Player Frame (Height-driven so aspect ratio never breaks on short viewports) */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative h-[min(84svh,760px)] aspect-[9/16] max-w-[calc(100vw-2rem)] rounded-lg overflow-hidden bg-[#121614] border border-white/15 shadow-2xl isolate"
+            className="relative h-[min(84svh,760px)] aspect-[9/16] max-w-[calc(100vw-2rem)] rounded-lg overflow-hidden bg-black border border-white/15 shadow-2xl isolate"
           >
             {/* Poster shown strictly until the video frame is ready or if playback errors */}
             {(!videoLoaded || videoErrored) && (
@@ -400,9 +400,13 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({
               />
             )}
 
-            {/* Top & Bottom Scrims */}
+            {/* Neutral Edge-Only Scrims for Controls & Caption (zero green tint over video) */}
             <div
-              className="absolute inset-0 bg-gradient-to-b from-[#121614]/70 via-transparent to-[#121614]/92 pointer-events-none"
+              className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/50 to-transparent pointer-events-none"
+              aria-hidden="true"
+            />
+            <div
+              className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-black/75 via-black/30 to-transparent pointer-events-none"
               aria-hidden="true"
             />
 
@@ -417,14 +421,14 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({
                 className="w-full h-1.5 bg-white/25 rounded-full overflow-hidden cursor-pointer mb-3.5"
               >
                 <div
-                  className="h-full bg-[#B87A4B] transition-[width] duration-100"
+                  className="h-full bg-[#C6A65F] transition-[width] duration-100"
                   style={{ width: `${progress}%` }}
                 />
               </div>
 
-              <div className="flex items-center justify-between text-xs text-[#F5F2EB]/90">
+              <div className="flex items-center justify-between text-xs text-[#F7F4EC]/90">
                 <span className="font-medium tracking-wide">{BRAND_LINKS.instagramHandle}</span>
-                <span className="tabular-nums text-[#F5F2EB]/75">
+                <span className="tabular-nums text-[#F7F4EC]/75">
                   {String(activeIndex + 1).padStart(2, '0')} / {String(REELS_DATA.length).padStart(2, '0')}
                 </span>
               </div>
@@ -438,28 +442,28 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({
               className="absolute inset-0 z-0 flex items-center justify-center cursor-pointer"
             >
               {!isPlaying && (
-                <span className="w-16 h-16 rounded-full bg-[#121614]/65 backdrop-blur-md border border-white/30 flex items-center justify-center">
-                  <Play className="w-6 h-6 text-[#F5F2EB] fill-current ml-0.5" />
+                <span className="w-16 h-16 rounded-full bg-black/50 backdrop-blur-md border border-white/35 flex items-center justify-center">
+                  <Play className="w-6 h-6 text-white fill-current ml-0.5" />
                 </span>
               )}
             </button>
 
             {/* Bottom Controls & Story Caption */}
             <div className="absolute bottom-0 inset-x-0 p-5 z-10">
-              <h3 className="font-editorial text-2xl font-normal text-[#F5F2EB] leading-snug">
+              <h3 className="font-editorial text-2xl font-normal text-[#F7F4EC] leading-snug">
                 {activeReel.title[lang]}
               </h3>
-              <p className="mt-1 text-xs text-[#F5F2EB]/78 leading-relaxed font-light">
+              <p className="mt-1 text-xs text-[#F7F4EC]/80 leading-relaxed font-light">
                 {activeReel.subtitle[lang]}
               </p>
 
-              <div className="mt-4 pt-3.5 border-t border-white/15 flex items-center justify-between gap-3">
+              <div className="mt-4 pt-3.5 border-t border-[#C6A65F]/20 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setIsPlaying((p) => !p)}
                     aria-label={isPlaying ? t.pause : t.play}
-                    className="min-w-[40px] min-h-[40px] rounded-full bg-white/15 hover:bg-white/25 text-[#F5F2EB] inline-flex items-center justify-center transition-colors cursor-pointer"
+                    className="min-w-[40px] min-h-[40px] rounded-full bg-[#2B533F]/70 hover:bg-[#C6A65F] text-[#F7F4EC] hover:text-[#162B20] inline-flex items-center justify-center transition-colors cursor-pointer"
                   >
                     {isPlaying ? (
                       <Pause className="w-4 h-4" />
@@ -471,7 +475,7 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({
                     type="button"
                     onClick={() => setIsMuted((m) => !m)}
                     aria-label={isMuted ? t.unmute : t.mute}
-                    className="min-w-[40px] min-h-[40px] rounded-full bg-white/15 hover:bg-white/25 text-[#F5F2EB] inline-flex items-center justify-center transition-colors cursor-pointer"
+                    className="min-w-[40px] min-h-[40px] rounded-full bg-[#2B533F]/70 hover:bg-[#C6A65F] text-[#F7F4EC] hover:text-[#162B20] inline-flex items-center justify-center transition-colors cursor-pointer"
                   >
                     {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                   </button>
@@ -481,9 +485,9 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({
                   href={activeReel.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#F5F2EB] hover:text-[#B87A4B] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#F7F4EC] hover:text-[#C6A65F] transition-colors whitespace-nowrap"
                 >
-                  <Instagram className="w-3.5 h-3.5" />
+                  <Instagram className="w-3.5 h-3.5 text-[#C6A65F]" />
                   <span>{t.openOnInstagram}</span>
                 </a>
               </div>
@@ -493,7 +497,7 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({
                 <button
                   type="button"
                   onClick={goPrev}
-                  className="inline-flex items-center gap-1 text-xs text-[#F5F2EB]/75 min-h-[40px] px-2 cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs text-[#F7F4EC]/75 min-h-[40px] px-2 cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   <span>{t.prevReel}</span>
@@ -501,7 +505,7 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({
                 <button
                   type="button"
                   onClick={goNext}
-                  className="inline-flex items-center gap-1 text-xs text-[#F5F2EB]/75 min-h-[40px] px-2 cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs text-[#F7F4EC]/75 min-h-[40px] px-2 cursor-pointer"
                 >
                   <span>{t.nextReel}</span>
                   <ChevronRight className="w-4 h-4" />
@@ -518,7 +522,7 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({
               goNext();
             }}
             aria-label={t.nextReel}
-            className="hidden sm:inline-flex items-center justify-center min-w-[48px] min-h-[48px] rounded-full bg-white/10 hover:bg-white/20 text-[#F5F2EB] ml-5 transition-colors cursor-pointer shrink-0"
+            className="hidden sm:inline-flex items-center justify-center min-w-[48px] min-h-[48px] rounded-full bg-[#2B533F]/60 hover:bg-[#C6A65F] text-[#F7F4EC] hover:text-[#162B20] ml-5 transition-colors cursor-pointer shrink-0"
           >
             <ChevronRight className="w-6 h-6" strokeWidth={1.6} />
           </button>
